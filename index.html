@@ -3,12 +3,43 @@
 
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Thushara R. Bandara's Homepage">
+    <title>Thushara R. Bandara</title>
+    <meta name="description"
+        content="Thushara R. Bandara, PhD candidate at RMIT University researching audio-visual multi-sensor fusion and multi-object tracking for situational awareness in intelligent vehicles.">
     <meta name="author" content="Thushara R. Bandara">
     <link rel="icon" href="img/favicon.ico">
-    <title>Thushara R. Bandara's Homepage</title>
+
+    <!-- Link previews (LinkedIn, Slack, email) -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Thushara R. Bandara">
+    <meta property="og:description"
+        content="Audio-visual fusion and multi-object tracking for situational awareness in intelligent vehicles. PhD candidate, RMIT University.">
+    <meta property="og:url" content="https://thusharabandara.github.io/homepage/">
+    <meta property="og:image" content="https://thusharabandara.github.io/homepage/img/profile.jpg">
+
+    <!-- Structured data: helps search engines connect this page to your other profiles -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Thushara R. Bandara",
+      "jobTitle": "PhD Candidate",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "RMIT University" },
+      "url": "https://thusharabandara.github.io/homepage/",
+      "image": "https://thusharabandara.github.io/homepage/img/profile.jpg",
+      "email": "mailto:thushara.ranjana.bandara@rmit.edu.au",
+      "knowsAbout": ["Multi-sensor information fusion", "Multi-object tracking", "Random finite sets",
+                     "Acoustic sensing", "Intelligent vehicles", "Situational awareness"],
+      "sameAs": [
+        "https://scholar.google.com/citations?user=pzXXoZUAAAAJ",
+        "https://orcid.org/0000-0003-4509-5624",
+        "https://www.linkedin.com/in/thusharabandara/",
+        "https://github.com/thusharabandara",
+        "https://www.researchgate.net/profile/Thushara-Bandara"
+      ]
+    }
+    </script>
 
     <!-- Google tag (gtag.js) - GA4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-640J3WBQXP"></script>
@@ -16,659 +47,798 @@
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-
         gtag('config', 'G-640J3WBQXP');
     </script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=UA-154513525-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
 
-        gtag('config', 'UA-154513525-1');
-    </script> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Public+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    <!-- Bootstrap CSS Core: Latest version of bootstrap 4.3.1 (accessed: Feb 12, 2022) -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <style>
+        /* ---------- Tokens ----------
+           Two signal colours carry meaning across the whole page:
+           teal  = vision (camera)      amber = acoustic (microphone array) */
+        :root {
+            --paper: #f5f7f6;
+            --surface: #ffffff;
+            --ink: #1c2a33;
+            --muted: #56656d;
+            --rule: #d6dee0;
+            --vision: #1d7f7a;
+            --vision-wash: rgba(29, 127, 122, .12);
+            --acoustic: #b87a0a;
+            --acoustic-wash: rgba(184, 122, 10, .12);
+            --link: #1d6a8a;
+            --block: #c9d3d6;
+            --road: #e8eded;
+            --serif: "Literata", Georgia, serif;
+            --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
 
-    <!-- Load Academicons v1 (accessed: Feb 12, 2022)-->
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"> -->
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --paper: #121a1f;
+                --surface: #182228;
+                --ink: #e3eaec;
+                --muted: #9aa9b0;
+                --rule: #2a373e;
+                --vision: #4cbcb4;
+                --vision-wash: rgba(76, 188, 180, .14);
+                --acoustic: #e8b04a;
+                --acoustic-wash: rgba(232, 176, 74, .14);
+                --link: #7cc4e4;
+                --block: #2e3c43;
+                --road: #1b262c;
+            }
+        }
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/styles.css">
+        /* ---------- Base ---------- */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <!-- JavaScript (accessed: Feb 12, 2022) -->
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
-        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
-        crossorigin="anonymous"></script>
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 1.0625rem;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--link); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+        a:hover { text-decoration-thickness: 2px; }
+        :focus-visible { outline: 2px solid var(--acoustic); outline-offset: 3px; border-radius: 2px; }
+
+        h1, h2, h3, h4, nav, .sans { font-family: var(--sans); }
+        h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 1.25rem; }
+        h3 { font-size: 1.05rem; font-weight: 600; margin: 2rem 0 .75rem; }
+        p { margin: 0 0 1rem; }
+
+        .skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: .5rem 1rem; }
+        .skip:focus { left: 1rem; z-index: 100; }
+
+        /* ---------- Layout ---------- */
+        .shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 4rem;
+        }
+
+        /* Sidebar: identity + contact, stays put on desktop */
+        .side {
+            position: sticky;
+            top: 0;
+            align-self: start;
+            padding: 3rem 0 2rem;
+            font-family: var(--sans);
+            font-size: .9rem;
+            line-height: 1.5;
+        }
+        .side img {
+            width: 148px;
+            height: 184px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            margin-bottom: 1.25rem;
+        }
+        .side h1 { font-size: 1.45rem; line-height: 1.2; margin: 0 0 .35rem; letter-spacing: -0.01em; }
+        .role { color: var(--muted); margin: 0 0 1.25rem; }
+        .side nav ul, .links { list-style: none; margin: 0; padding: 0; }
+        .side nav { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: .75rem 0; margin-bottom: 1.25rem; }
+        .side nav a {
+            display: block;
+            padding: .2rem 0 .2rem .75rem;
+            color: var(--muted);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+        }
+        .side nav a:hover { color: var(--ink); }
+        .side nav a[aria-current="true"] { color: var(--ink); border-left-color: var(--acoustic); font-weight: 600; }
+        .email { font-size: .8rem; overflow-wrap: anywhere; margin-bottom: 1rem; }
+        .links { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin-bottom: 1.5rem; }
+
+        main { padding: 3rem 0 4rem; max-width: 46rem; }
+        section { padding: 2.75rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+        section:first-of-type { border-top: 0; padding-top: 0; }
+
+        /* ---------- Hero ---------- */
+        .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+        .hero-statement {
+            font-family: var(--sans);
+            font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+            line-height: 1.12;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin: 0;
+            max-width: 18ch;
+        }
+        .hero-lede { font-size: 1.15rem; color: var(--muted); max-width: 38rem; margin: 0; }
+
+        figure.scene { margin: .5rem 0 0; }
+        figure.scene svg { width: 100%; height: auto; display: block; max-width: 470px; border-radius: 4px; }
+        figure.scene figcaption {
+            font-family: var(--sans);
+            font-size: .85rem;
+            color: var(--muted);
+            max-width: 470px;
+            margin-top: .6rem;
+        }
+        .key { display: inline-flex; align-items: center; gap: .35rem; margin-right: 1rem; white-space: nowrap; }
+        .key i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+
+        .scene .block { fill: var(--block); }
+        .scene .road { fill: var(--road); }
+        .scene .car { fill: var(--ink); }
+        .scene .car-hidden { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2; }
+        .scene .fov { fill: var(--vision-wash); stroke: var(--vision); stroke-width: 1; }
+        .scene .sight { stroke: var(--vision); stroke-width: 1.5; stroke-dasharray: 2 4; fill: none; }
+        .scene .blocked { stroke: var(--vision); stroke-width: 2; }
+        .scene .sound { stroke: var(--acoustic); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+        .scene .lobe { fill: var(--acoustic-wash); stroke: var(--acoustic); stroke-width: 1.5; }
+        .scene .array circle { fill: var(--acoustic); }
+
+        /* The one animated moment: the reflected sound path traces in once on load */
+        .scene .sound { stroke-dasharray: 400; stroke-dashoffset: 400; animation: trace 1.8s .4s ease-out forwards; }
+        .scene .lobe { opacity: 0; animation: appear .6s 2s ease-out forwards; }
+        @keyframes trace { to { stroke-dashoffset: 0; } }
+        @keyframes appear { to { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) {
+            .scene .sound { animation: none; stroke-dashoffset: 0; }
+            .scene .lobe { animation: none; opacity: 1; }
+        }
+
+        /* ---------- Research ---------- */
+        .contributions { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .contributions li { padding: 1rem 0 1rem 1.25rem; border-left: 3px solid var(--acoustic); margin-bottom: 1rem; }
+        .contributions h3 { margin: 0 0 .35rem; }
+        .contributions p { margin: 0; }
+        .contributions .venue { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+        .interests { color: var(--muted); }
+
+        /* ---------- News ---------- */
+        .news { list-style: none; padding: 0; margin: 0; }
+        .news li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: .45rem 0; }
+        .news time { font-family: var(--sans); font-size: .875rem; color: var(--muted); padding-top: .15rem; }
+
+        /* ---------- Publications ---------- */
+        .pubs { list-style: none; padding: 0; margin: 0; counter-reset: pub; }
+        .pubs li { position: relative; padding: .9rem 0 .9rem 2.4rem; border-bottom: 1px solid var(--rule); }
+        .pubs li::before {
+            counter-increment: pub;
+            content: "[" counter(pub) "]";
+            position: absolute;
+            left: 0;
+            top: .95rem;
+            font-family: var(--sans);
+            font-size: .85rem;
+            color: var(--muted);
+        }
+        .pubs.conf { counter-reset: pub 6; }
+        .pub-title { font-weight: 600; display: block; }
+        .pub-authors, .pub-venue { display: block; }
+        .pub-venue { font-style: italic; }
+        .me { font-weight: 600; text-decoration: underline; text-decoration-color: var(--acoustic); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+        .meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; font-family: var(--sans); font-size: .8rem; }
+        .tag { padding: .1rem .5rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--muted); }
+        .tag.published { border-color: var(--vision); color: var(--vision); }
+        .tag.pending { border-color: var(--acoustic); color: var(--acoustic); }
+        .tag.award { background: var(--acoustic-wash); border-color: var(--acoustic); color: var(--ink); }
+        .pubs-note { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin-top: 1rem; }
+
+        /* ---------- Experience timeline (a real sequence, so it gets a line) ---------- */
+        .timeline { list-style: none; padding: 0 0 0 1.25rem; margin: 0; border-left: 2px solid var(--rule); }
+        .timeline li { position: relative; padding: 0 0 1.4rem .5rem; }
+        .timeline li::before {
+            content: "";
+            position: absolute;
+            left: -1.25rem;
+            top: .55rem;
+            width: 10px;
+            height: 10px;
+            margin-left: -6px;
+            border-radius: 50%;
+            background: var(--paper);
+            border: 2px solid var(--muted);
+        }
+        .timeline li.now::before { border-color: var(--acoustic); background: var(--acoustic); }
+        .timeline .when { font-family: var(--sans); font-size: .85rem; color: var(--muted); display: block; }
+        .timeline strong { font-family: var(--sans); font-weight: 600; }
+
+        /* ---------- Teaching ---------- */
+        details { border-top: 1px solid var(--rule); }
+        details:last-of-type { border-bottom: 1px solid var(--rule); }
+        summary {
+            cursor: pointer;
+            padding: .9rem 0;
+            font-family: var(--sans);
+            list-style: none;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 1rem;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary .t { font-weight: 600; }
+        summary .s { display: block; font-weight: 400; font-size: .9rem; color: var(--muted); }
+        summary .d { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+        summary .t::before { content: "+"; display: inline-block; width: 1.1rem; color: var(--acoustic); font-weight: 700; }
+        details[open] summary .t::before { content: "\2212"; }
+        .courses { padding: 0 0 1rem 1.1rem; font-size: .95rem; }
+        .courses dl { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .3rem 1rem; margin: 0; }
+        .courses dt { font-family: var(--sans); font-size: .85rem; color: var(--muted); padding-top: .15rem; }
+        .courses dd { margin: 0; }
+        .lead { font-family: var(--sans); font-size: .75rem; color: var(--acoustic); border: 1px solid currentColor; border-radius: 3px; padding: 0 .3rem; margin-left: .25rem; white-space: nowrap; }
+
+        /* ---------- Service ---------- */
+        .plain { padding-left: 1.1rem; margin: 0; }
+        .plain li { margin-bottom: .4rem; }
+
+        footer { font-family: var(--sans); font-size: .8rem; color: var(--muted); padding-top: 2rem; border-top: 1px solid var(--rule); }
+
+        /* ---------- Small screens ---------- */
+        @media (max-width: 880px) {
+            .shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 1rem; }
+            .side { position: static; padding: 2rem 0 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 1.1rem; }
+            .side img { width: 96px; height: 120px; grid-row: span 2; }
+            .side nav, .side .contact { grid-column: 1 / -1; }
+            .side nav { margin-top: 1.25rem; }
+            .side nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+            .side nav a { padding: .2rem 0; border-left: 0; }
+            .side nav a[aria-current="true"] { border-left: 0; text-decoration: underline; text-decoration-color: var(--acoustic); }
+            main { padding-top: 2rem; }
+            .news li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+            summary { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+            summary .d { padding-left: 1.1rem; }
+            .courses dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+            .courses dd { margin-bottom: .5rem; }
+        }
+    </style>
 </head>
 
 <body>
-    <!-- Begins: navigation bar -->
-    <nav class="navbar navbar-expand-lg navbar-light nanbar-fixed-top">
-        <a class="navbar-brand" href="javascript:scrollTop();" id="home">Thushara R. Bandara</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="javascript:urlChangeAbout();" id="#about">About <span
-                            class="sr-only">(current)</span></a>
-                </li>
-                <li class="nav-item"><a class="nav-link" href="javascript:urlChangeResearch();"
-                        id="#research">Research</a></li>
-                <li class="nav-item"><a class="nav-link" href="javascript:urlChangeActivities();"
-                        id="#activities">Activities</a></li>
-                <li class="nav-item"><a class="nav-link" href="javascript:urlChangeTeaching();"
-                        id="#teaching">Teaching</a></li>
-                <!-- <li class="nav-item"><a class="nav-link disabled" href="#resume">Resume</a></li> -->
-            </ul>
-        </div>
-    </nav>
-    <!-- Ends: navigation bar -->
+    <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Begins: main container -->
-    <div class="container-fluid container-main">
-        <div class="row">
-            <!-- Begins: sidebar -->
-            <div class="col-sm-4 col-md-4 sidebar">
-                <div class="image-container profile-photo"><img width="150" height="200" src="img/profile.jpg"></div>
-                <p class="name"><b>Thushara R. Bandara</b>
-                <p class="designation">PhD Candidate</p>
-                <p class="workplace">School of Engineering<br>RMIT University<br>VIC 3000, Melbourne, Australia<br></p>
-                <table class="email">
-                    <tr>
-                        <td valign=top style="padding-right:4px;"><b>Email</b>: </td>
-                        <td><a href="mailto:thushara.ranjana.bandara@rmit.edu.au"
-                                style="color: #000000;">thushara.ranjana.bandara@rmit.edu.au</a><br></td>
-                    </tr>
-                </table>
-                <div class="social-container">
-                    <a class="social" href="https://scholar.google.com/citations?user=pzXXoZUAAAAJ&hl=en"
-                        target="_blank"><img src="img/googlescholar.png" width="30" height="30"></img></a>
-                    <a class="social" href="https://www.researchgate.net/profile/Thushara-Bandara" target="_blank"><img
-                            src="img/researchgate.png" width="30" height="30"></img></a>
-                    <a class="social" href="https://orcid.org/0000-0003-4509-5624" target="_blank"><img
-                            src="img/orcid.png" width="30" height="30"></img></a>
-                    <a class="social" href="https://www.linkedin.com/in/thusharabandara/" target="_blank"><img
-                            src="img/linkedin.png" width="30" height="30"></img></a>
-                    <a class="social" href="https://twitter.com/TRBandara" target="_blank"><img src="img/twitter.png"
-                            width="30" height="30"></img></a>
-                    <a class="social" href="https://github.com/thusharabandara" target="_blank"><img
-                            src="img/github.png" width="30" height="30"></img></a>
-                    <a class="social" href="https://medium.com/@thusharabandara" target="_blank"><img
-                            src="img/medium.png" width="30" height="30"></img></a>
-                </div>
-                <div class="sidebar-bottom-line">
-                    <hr>
-                </div>
+    <div class="shell">
+        <!-- ================= Sidebar ================= -->
+        <aside class="side">
+            <img src="img/profile.jpg" alt="Portrait of Thushara R. Bandara">
+            <div>
+                <h1>Thushara R. Bandara</h1>
+                <p class="role">PhD Candidate, School of Engineering<br>RMIT University, Melbourne</p>
             </div>
-            <!-- Ends: sidebar -->
 
+            <nav aria-label="Sections">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#news">News</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#teaching">Teaching</a></li>
+                    <li><a href="#service">Service &amp; awards</a></li>
+                </ul>
+            </nav>
 
-            <div class="col-sm-7 col-sm-offset-4 col-md-7 col-md-offset-4 main">
-                <!-- Begins: About section -->
-                <div id="about">
-                    <h3>Short Bio</h3><br>
-                    <p>Thushara R. Bandara is currently a PhD Candidate in Mechanical, Manufacturing, and Mechatronic
-                        Engineering at RMIT University, Australia. Formerly, he served as an Instructor at the
-                        Department of Computer Engineering (CE), University of Peradeniya, Peradeniya, Sri Lanka, and a
-                        Visiting Lecturer in Computing at the Centre for Distance and Continuing Education, University
-                        of Peradeniya. He has over four years of
-                        experience in
-                        academic teaching and over six years of experience engaging with academic research works. At CE,
-                        he worked as the Instructor In-charge of course units, including Artificial Intelligence,
-                        Machine
-                        Learning and Data
-                        Mining, and Image Processing. In addition, he coordinated the Neural Networks Reading Group
-                        parallel to the Neural Networks and Fuzzy System course unit. He also led three teams involved
-                        in the Document Tag Generator, AiPaS, and Skim Sequencing Software projects in the CO 328
-                        Software Engineering course and two groups involved in the SnaT Meal Tracking App project in the
-                        CO 227 Computer Engineering Project course as a Scrum Master.</p>
+            <div class="contact">
+                <p class="email"><a href="mailto:thushara.ranjana.bandara@rmit.edu.au">thushara.ranjana.bandara@rmit.edu.au</a></p>
+                <ul class="links">
+                    <li><a href="https://scholar.google.com/citations?user=pzXXoZUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+                    <li><a href="https://orcid.org/0000-0003-4509-5624" target="_blank" rel="noopener">ORCID</a></li>
+                    <li><a href="https://www.linkedin.com/in/thusharabandara/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://github.com/thusharabandara" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://www.researchgate.net/profile/Thushara-Bandara" target="_blank" rel="noopener">ResearchGate</a></li>
+                </ul>
+            </div>
+        </aside>
 
-                    <p>As a former Subject Expert in the MSc program in GIS and Remote Sensing at the Postgraduate
-                        Institute
-                        of Science (PGIS), University of Peradeniya, Peradeniya, Sri Lanka, he taught the course units
-                        ESR 503 Database Management Systems and ESR 514 Numerical Methods and Algorithms, and
-                        coordinates a wide range of projects on real-world applications, from mathematical modeling to
-                        applied machine learning. Moreover, he worked as a Lecturer (Temporary) in Computer Science
-                        at the Department of Statistics and Computer Science (SCS), University of Peradeniya,
-                        Peradeniya, Sri Lanka. At SCS, he taught various theory and laboratory courses at all four
-                        levels of the BSc (Hons) degree program in Computer Science.</p>
+        <!-- ================= Main ================= -->
+        <main id="main">
 
-                    <p>Apart from that, Thushara is a young motivated researcher with a solid research background in
-                        Computer Science, currently focusing on Computer Vision, Digital Image Processing, Multi-Object
-                        Tracking, Cyber-Physical Systems, Deep Learning, Data Analytics, and the Internet of Things.
-                        Thus far, Thushara has conducted various research works, including digital twin modeling to
-                        simulate the behavior of real-world entities in digital space, image classification and
-                        segmentation for diagnosing cancer, vision-based plant classification for autonomous
-                        agricultural land vehicles, and sentiment analysis for social media data using self-learning
-                        approaches.</p>
+            <!-- About -->
+            <section id="about">
+                <div class="hero">
+                    <p class="hero-statement">Helping intelligent vehicles hear what they cannot see.</p>
+                    <p class="hero-lede">
+                        Thushara R. Bandara is a PhD candidate at RMIT University who has passed all PhD milestone
+                        reviews and is finalising his thesis, <em>Multi-Modal Information Fusion for Situational
+                        Awareness in Dynamic Environments</em>, focused on situational awareness in intelligent
+                        vehicles.
+                    </p>
 
-                    <figure class="highlights-container">
-                        <h4 style="margin-left:1px; margin-top:20px;">Highlights</h4><br>
+                    <figure class="scene">
+                        <svg viewBox="0 0 420 330" role="img"
+                            aria-labelledby="scene-title scene-desc">
+                            <title id="scene-title">An occluded vehicle detected by sound</title>
+                            <desc id="scene-desc">Top-down view of an urban intersection. A building blocks the
+                                camera's line of sight to a vehicle on the cross street, but the vehicle's sound
+                                reflects off a building wall and reaches the microphone array on the ego vehicle,
+                                producing a peak in the acoustic spatial spectrum.</desc>
 
-                        <table class="highlights">
-                            <tr class="highlight" valign=top>
-                                <td class="highlight-period">
-                                    <span>[2024/08-Present]</span>
-                                </td>
-                                <td>
-                                    Works as a Tutor in Mechatronics at the <a href="https://www.rmit.edu.au/study-with-us/engineering"
-                                        target="_blank">School of Engineering</a>, <a href="https://www.rmit.edu.au/"
-                                        target="_blank">RMIT University</a>,
-                                    Melbourne, Victoria, Australia.
-                                </td>
-                            </tr>
-                            
-                            <tr class="highlight" valign=top>
-                                <td class="highlight-period">
-                                    <span>[2023/12-Present]</span>
-                                </td>
-                                <td>
-                                    Studies at the <a href="https://www.rmit.edu.au/study-with-us/engineering"
-                                        target="_blank">School of Engineering</a>, <a href="https://www.rmit.edu.au/"
-                                        target="_blank">RMIT University</a>,
-                                    Melbourne, Victoria, Australia.
-                                </td>
-                            </tr>
+                            <!-- roads -->
+                            <rect class="road" x="0" y="0" width="420" height="330" />
+                            <!-- buildings -->
+                            <rect class="block" x="0" y="0" width="160" height="110" rx="3" />
+                            <rect class="block" x="260" y="0" width="160" height="110" rx="3" />
+                            <rect class="block" x="0" y="210" width="160" height="120" rx="3" />
+                            <rect class="block" x="260" y="210" width="160" height="120" rx="3" />
 
-                            <tr class="highlight" valign=top>
-                                <td class="highlight-period">
-                                    <span>[2023/01-2023/11]</span>
-                                </td>
-                                <td>
-                                    Worked as a Visiting Lecturer in Computing at the <a href="https://cdce.pdn.ac.lk/"
-                                        target="_blank">Centre for Distance and Continuing Education (CDCE)</a>, <a
-                                        href="https://www.pdn.ac.lk/" target="_blank">University of Peradeniya</a>,
-                                    Peradeniya, Sri Lanka.
-                                </td>
-                            </tr>
+                            <!-- camera field of view, looking ahead -->
+                            <path class="fov" d="M215 250 L168 120 L262 120 Z" />
 
-                            <tr class="highlight" valign=top>
-                                <td class="highlight-period">
-                                    <span>[2021/07-2023/07]</span>
-                                </td>
-                                <td>
-                                    Worked as an Instructor (Temporary) at the <a href="http://www.ce.pdn.ac.lk/"
-                                        target="_blank">Department of Computer Engineering</a>, <a
-                                        href="https://eng.pdn.ac.lk/" target="_blank">Faculty of Engineering</a>, <a
-                                        href="https://www.pdn.ac.lk/" target="_blank">University of Peradeniya</a>,
-                                    Peradeniya, Sri Lanka.
-                                </td>
-                            </tr>
+                            <!-- camera line of sight to the hidden vehicle, stopped by the building corner -->
+                            <line class="sight" x1="215" y1="250" x2="160" y2="223" />
+                            <g class="blocked" transform="translate(160 223)">
+                                <line x1="-5" y1="-5" x2="5" y2="5" />
+                                <line x1="-5" y1="5" x2="5" y2="-5" />
+                            </g>
 
-                            <tr class="highlight" valign=top>
-                                <td class="highlight-period">
-                                    <span>[2019/03-2022/11]</span>
-                                </td>
-                                <td>
-                                    Worked as a
-                                    Visiting Instructor and Subject Expert at the <a href="http://www.pgis.pdn.ac.lk/"
-                                        target="_blank">Postgraduate Institute of Science</a>, <a
-                                        href="https://www.pdn.ac.lk/" target="_blank">University of
-                                        Peradeniya</a>, Peradeniya, Sri Lanka.
-                                </td>
-                            </tr>
+                            <!-- hidden vehicle on the cross street -->
+                            <rect class="car-hidden" x="27" y="157" width="28" height="15" rx="3" />
 
-                            <tr class="highlight" valign=top>
-                                <td class="highlight-period">
-                                    <span>[2019/03-2021/02]</span>
-                                </td>
-                                <td>
-                                    Worked as a Lecturer (Temporary) at the <a href="https://sci.pdn.ac.lk/scs/"
-                                        target="_blank">Department of Statistics &
-                                        Computer
-                                        Science</a>, <a href="https://sci.pdn.ac.lk/" target="_blank">Faculty
-                                        of Science</a>, <a href="https://www.pdn.ac.lk/" target="_blank">University of
-                                        Peradeniya</a>, Peradeniya, Sri Lanka.
-                                </td>
-                            </tr>
+                            <!-- reflected acoustic path: vehicle -> wall -> ego microphone array -->
+                            <polyline class="sound" points="41,164 89,110 215,250" />
 
-                            <tr class="highlight" valign=top>
-                                <td class="highlight-period">
-                                    <span>[2019/07]</span>
-                                </td>
-                                <td>
-                                    Officially graduated from the <a href="https://www.pdn.ac.lk/"
-                                        target="_blank">University of
-                                        Peradeniya</a>, the Number 1 Ranked University (<a
-                                        href="https://www.pdn.ac.lk/news/news.php?id=times-higher-education-world-ranking-2022"
-                                        target="_blank">Times Higher Education Ranking 2022</a>) in Sri Lanka.
-                                </td>
-                            </tr>
+                            <!-- spatial-spectrum peak pointing back along the reflected path -->
+                            <path class="lobe" transform="rotate(-132 215 250)"
+                                d="M215 250 C232 241 256 244 262 250 C256 256 232 259 215 250 Z" />
 
-                            <tr class="highlight" valign=top>
-                                <td class="highlight-period">
-                                    <span>[2019/02]</span>
-                                </td>
-                                <td>
-                                    Successfully completed his BSc
-                                    (Honors)
-                                    in Computer Science from the <a href="https://sci.pdn.ac.lk/scs/"
-                                        target="_blank">Department
-                                        of Statistics & Computer
-                                        Science</a>, <a href="https://sci.pdn.ac.lk/" target="_blank">Faculty
-                                        of Science</a>, <a href="https://www.pdn.ac.lk/" target="_blank">University of
-                                        Peradeniya</a>, Peradeniya, Sri Lanka.
-                                </td>
-                            </tr>
-
-                            <tr class="highlight" valign=top>
-                                <td class="highlight-period">
-                                    <span>[2018/11-2019/02]</span>
-                                </td>
-                                <td>
-                                    Worked as a
-                                    Data Analytics Intern at <a href="https://www.frimi.lk/" target="_blank">FriMi
-                                        Digital
-                                        Bank</a> powered
-                                    by <a href="https://www.nationstrust.com/personal" target="_blank">Nations Trust
-                                        Bank
-                                        PLC</a>, Colombo, Sri Lanka.
-                                </td>
-                            </tr>
-                        </table>
+                            <!-- ego vehicle with circular microphone array -->
+                            <rect class="car" x="206" y="236" width="18" height="30" rx="4" />
+                            <g class="array">
+                                <circle cx="215" cy="243" r="1.6" />
+                                <circle cx="221" cy="246" r="1.6" />
+                                <circle cx="221" cy="254" r="1.6" />
+                                <circle cx="215" cy="257" r="1.6" />
+                                <circle cx="209" cy="254" r="1.6" />
+                                <circle cx="209" cy="246" r="1.6" />
+                            </g>
+                        </svg>
+                        <figcaption>
+                            <span class="key"><i style="background: var(--vision)"></i>Camera view, blocked by the building</span>
+                            <span class="key"><i style="background: var(--acoustic)"></i>Sound reflected off a wall</span>
+                        </figcaption>
                     </figure>
                 </div>
-                <hr>
-                <!-- Ends: About section -->
 
-                <!-- Begins: Research section -->
-                <div id="research">
-                    <h3>Research</h3><br>
-                    <p>Thushara's research interest lies in Computer Vision, Digital Image Processing, Multi-Object
-                        Tracking, Cyber-Physical Systems, Deep Learning, Data Analytics, and the Internet of Things.</p>
+                <h3>Short bio</h3>
+                <p>
+                    In dense urban traffic, cameras and LiDAR lose sight of road users hidden behind other vehicles
+                    or buildings. Thushara's research addresses this gap by fusing acoustic measurements from an
+                    on-board microphone array with vision in a Bayesian multi-object tracking framework based on
+                    random finite sets, so that occluded road users stay tracked when visual sensing alone fails.
+                    His work is published in <em>IEEE Transactions on Intelligent Transportation Systems</em>, with
+                    further manuscripts at <em>IEEE Transactions on Vehicular Technology</em> and <em>IEEE/ACM
+                    Transactions on Audio, Speech, and Language Processing</em>.
+                </p>
+                <p>
+                    He is supervised by Dr Amirali K. Gostar, Dr Ehsan Asadi and Prof. Reza Hoseinnezhad, and his
+                    PhD is funded by a DECRA STEM Scholarship. Alongside his research, he teaches mechatronic design
+                    at RMIT. Before moving to Australia, he spent more than four years teaching computer science and
+                    computer engineering at the University of Peradeniya, Sri Lanka, where he led subjects in
+                    artificial intelligence, machine learning and image processing.
+                </p>
+            </section>
 
-                    <!-- <h4 style="margin-left: 1px; margin-top: 20px;">Recent Publications</h4><br> -->
-                    <h4 style="margin-left: 1px; margin-top: 20px;">Peer-reviewed Journal Articles</h4><br>
-                    <ol id="publications" class="list-group list-group-striped">
-                        <li class="list-group-item">
-                            W. Buddhika, K. Premawansha, <b>T. R. Bandara</b>, L. Samaranayake, V. Dayananda, C.
-                            Mudannayaka,
-                            S. Priyadarshani, <b>"Revolutionizing spatial data analysis: Unveiling a cutting-edge
-                                approach for batch coordinate transformation"</b>, Data Science and Management,
-                            Elsevier,
-                            Volume 6, Issue 4,
-                            pp.214-226,
-                            July 2023,
-                            doi: <a href="https://doi.org/10.1016/j.dsm.2023.07.001"
-                                target="_blank">10.1016/j.dsm.2023.07.001</a>.
-                            <p><b>[SJR Q1 Ranked Journal]</b></p>
-                        </li>
-                        <li class="list-group-item">
-                            P. Abeysinghe and <b>T. Bandara</b>, <b>"A novel self-learning approach to overcome
-                                incompatibility on TripAdvisor reviews"</b>, Data Science and Management, Elsevier,
-                            Volume 5, Issue 1,
-                            pp.1-10, March 2022, doi: <a href="https://doi.org/10.1016/j.dsm.2022.02.001"
-                                target="_blank">10.1016/j.dsm.2022.02.001</a>.
-                            <p><b>[SJR Q1 Ranked Journal]</b></p>
-                        </li>
-                        <li class="list-group-item">
-                            <b>G. G. H. M. T. R. Bandara</b> and R. Siyambalapitiya, <b>"Deep Autoencoder-Based Image
-                                Compression using Multi-Layer Perceptrons"</b>, International Journal of Soft
-                            Computing and Engineering (IJSCE), Volume 9, Issue 6, March 2020, doi: <a
-                                href="https://www.ijsce.org/wp-content/uploads/papers/v9i6/F3357039620.pdf"
-                                target="_blank">10.35940/ijsce.E3357.039620</a>.
-                        </li>
-                    </ol>
-                    <h4 style="margin-left: 1px; margin-top: 20px;">Peer-reviewed International Conferences</h4><br>
-                    <ol id="publications" class="list-group list-group-striped">
-                        <li class="list-group-item">
-                            S. Hettiarachchi and <b>T. R. Bandara</b>, <b>"Deep Learning-Based Land Cover Classification
-                                for Satellite Images of Sri Lanka Using ConvNets,"</b>, 2023 5th International
-                            Conference on Advancements in Computing (ICAC), Colombo, Sri Lanka, 2023, pp. 585-590,
-                            doi: <a href="https://doi.org/10.1109/ICAC60630.2023.10417674"
-                                target="_blank">10.1109/ICAC60630.2023.10417674</a>.
-                        </li>
-                        <li class="list-group-item">
-                            <b>T. R. Bandara</b> and M. N. Halgamuge, <b>"Modeling a Digital Twin to Predict Battery
-                                Deterioration with Lower Prediction Error in Smart Devices: From the Internet of Things
-                                Sensor Devices to Self-Driving Cars"</b>, IEEE 48th Annual Conference of the
-                            IEEE Industrial Electronics Society (IECON 2022), Brussels, Belgium, 17-20 October 2022,
-                            doi: <a href="https://doi.org/10.1109/IECON49645.2022.9968677"
-                                target="_blank">10.1109/IECON49645.2022.9968677</a>.
-                        </li>
-                    </ol>
-                </div>
-                <hr>
-                <!-- Ends: Research section -->
+            <!-- Research -->
+            <section id="research">
+                <h2>Research</h2>
+                <p>
+                    The thesis develops audio-visual fusion methods that keep an intelligent vehicle aware of nearby
+                    road users through occlusion, dense traffic and reverberant streets. Each contribution below
+                    removes one reason that sound has been hard to use for tracking.
+                </p>
 
-                <!-- Begins: Professional Activities section -->
-                <div id="activities">
-                    <h3>Activities</h3><br>
-                    <ul>
-                        <li class="activity-item">Coordinator of the CO542 Neural Networks Reading Group at the
-                            Department of Computer
-                            Engineering, University of Peradeniya, Sri Lanka. <span class="activity-period">[24th Sep
-                                2021 to 15th Oct 2021]</span></li>
-                        <li class="activity-item">Member of the Organizing Committee of the Postgraduate Institute of
-                            Science Research
-                            Congress.<span class="activity-period"> [27th and 28th Nov 2020]</span></li>
-                        <li class="activity-item">Member of the Organizing Committee of the International Conference on
-                            Environmental and Medical Statistics (ICEMS) 2020, conducted by the Postgraduate Institute
-                            of Science, University of Peradeniya, Sri Lanka.<span class="activity-period"> [9th and 10th
-                                Jan 2020]</span></li>
-                        <li class="activity-item">Resource person for the short courses on Database Management,
-                            organized for UNDP project on “Ensuring global environmental concerns and best practices
-                            mainstreamed in the rapid development process of Sri Lanka through improved information
-                            management”, conducted by the Postgraduate Institute of Science.<span
-                                class="activity-period"> [2019]</span></li>
-                        <li class="activity-item">
-                            Member of the Organizing Committee of the Science Industry Day 2019, Faculty of Science,
-                            University of Peradeniya, Sri Lanka.<span class="activity-period"> [20th Sept 2019]</span>
-                        </li>
-                        <li class="activity-item">
-                            Member of the Organizing Committee of the Opening Ceremony of the New Statistics and
-                            Computer Science Building.<span class="activity-period"> [10th Jun 2019]</span></li>
-                        <li class="activity-item">
-                            Member of the Organizing Committee of the Faculty Congress.<span class="activity-period">
-                                [10th May 2019]</span></li>
-                    </ul>
-                </div>
-                <hr>
-                <!-- Ends: Professional Activities section -->
+                <ul class="contributions">
+                    <li>
+                        <h3>Tracking through occlusion with raw acoustic signals</h3>
+                        <p>An audio likelihood computed directly from microphone-array signals, without first
+                            extracting bearings, fused with vision so that tracks survive while a vehicle is hidden
+                            from the camera.</p>
+                        <p class="venue">IEEE Transactions on Intelligent Transportation Systems, 2026; ICISN 2025</p>
+                    </li>
+                    <li>
+                        <h3>Separating vehicles that sound like one</h3>
+                        <p>When several vehicles sit at nearly the same bearing, their acoustic peaks merge. This
+                            work detects merged peaks, recovers the missing vehicles and keeps their identities.</p>
+                        <p class="venue">IEEE Transactions on Vehicular Technology, under revision</p>
+                    </li>
+                    <li>
+                        <h3>Using reflections instead of rejecting them</h3>
+                        <p>Echoes from building walls are usually discarded as clutter. A reverberation-aware
+                            likelihood predicts every valid reflection path from a building map and treats echoes as
+                            evidence, cutting tracking error by about 83% against a direct-path baseline.</p>
+                        <p class="venue">IEEE/ACM Transactions on Audio, Speech, and Language Processing, under
+                            review; ICCAIS 2026</p>
+                    </li>
+                </ul>
 
-                <!-- Begins: Teaching section -->
-                <div id="teaching">
-                    <h3>Teaching</h3><br>
-                    <p><b>Tutor in Mechatronics</b><br>School of Engineering, RMIT University, Melbourne, Victoria, Australia.</p>
+                <p class="interests"><strong class="sans">Interests:</strong> multi-sensor information fusion,
+                    random finite set multi-object tracking, acoustic sensing and array signal processing,
+                    situational awareness for intelligent and autonomous vehicles, machine learning for
+                    perception.</p>
+            </section>
 
-                    <p><b>Visiting Lecturer</b><br> Centre for Distance and Continuing Education (CDCE), University of
-                        Peradeniya, Peradeniya, Sri Lanka</p>
+            <!-- News -->
+            <section id="news">
+                <h2>News</h2>
+                <ul class="news">
+                    <li><time datetime="2026-11">Nov 2026</time><span>Paper accepted at the 15th International
+                            Conference on Control, Automation and Information Sciences (ICCAIS 2026), Kitakyushu,
+                            Japan.</span></li>
+                    <li><time datetime="2026-09">Sep 2026</time><span>Occlusion-handling paper published in
+                            <em>IEEE Transactions on Intelligent Transportation Systems</em>, vol. 27, no. 9.</span></li>
+                    <li><time datetime="2026">2026</time><span>Passed the final PhD milestone review; thesis
+                            submission expected January 2027.</span></li>
+                    <li><time datetime="2026">2026</time><span>Reviewed for <em>IEEE Transactions on Aerospace and
+                            Electronic Systems</em>.</span></li>
+                    <li><time datetime="2025-03">Mar 2025</time><span>Presented audio-visual fusion work at ICISN 2025,
+                            Hanoi, Vietnam.</span></li>
+                    <li><time datetime="2024-08">Aug 2024</time><span>Started teaching MIET2362 Mechatronic Design at
+                            RMIT University.</span></li>
+                    <li><time datetime="2023-12">Dec 2023</time><span>Began PhD at RMIT University with a DECRA STEM
+                            Scholarship.</span></li>
+                </ul>
+            </section>
 
-                    <p><b>Temporary Instructor</b><br>Department of Computer Engineering, University of Peradeniya,
-                        Peradeniya, Sri Lanka</p>
-                    <table class="courses">
-                        <tr class="academic-semester" valign=top>
-                            <td>
-                                <ul>
-                                    <li>Jan 2023: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                CO 225 - Software Construction <span class="responsibility">[In charge]</span><br>
-                                CO 326 - Computer Systems
-                                Engineering: Industrial Networks<br>
-                                CO 328 - Software Engineering <span class="responsibility">[In charge]</span><br>
-                                CO 544 - Machine Learning and Data Mining <span class="responsibility">[In
-                                    charge]</span><br>
-                            </td>
-                        </tr>
-                        <tr class="academic-semester" valign=top>
-                            <td>
-                                <ul>
-                                    <li>Sep 2022: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                CO 222 - Programming Methodology <span class="responsibility">[In charge]</span><br>
-                                CO 323 - Computer Communication Networks II<br>
-                                CO 521 - Compilers<br>
-                                CO 541 - Artificial Intelligence <span class="responsibility">[In
-                                    charge]</span><br>
-                            </td>
-                        </tr>
-                        <tr class="academic-semester" valign=top>
-                            <td>
-                                <ul>
-                                    <li>May 2022: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                CO 227 - Computer Engineering Project<br>
-                                CO 423 - Software Project Management <span class="responsibility">[In
-                                    charge]</span><br>
-                            </td>
-                        </tr>
-                        <tr class="academic-semester" valign=top>
-                            <td>
-                                <ul>
-                                    <li>Jan 2022: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                CO 225 - Software Construction<br>
-                                CO 541 - Artificial Intelligence<br>
-                                CO 543 - Image Processing <span class="responsibility">[In charge]</span><br>
-                                CO 544 - Machine Learning and Data Mining <span class="responsibility">[In
-                                    charge]</span><br>
-                            </td>
-                        </tr>
-                        <tr class="academic-semester" valign=top>
-                            <td>
-                                <ul>
-                                    <li>Jun 2021: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                CO 326 - Computer Systems Engineering: Industrial Networks<br>
-                                CO 327 - Operating Systems<br>
-                                CO 542 - Neural Networks and Fuzzy System<br>
-                                CO 543 - Image Processing<br>
-                                CO 544 - Machine Learning and Data Mining<br>
-                            </td>
-                        </tr>
-                    </table>
+            <!-- Publications -->
+            <section id="publications">
+                <h2>Publications</h2>
 
-                    <p><b>Visiting Instructor</b><br>Postgraduate Institute of Science, University of Peradeniya,
-                        Peradeniya, Sri Lanka</p>
-                    <table class="courses">
-                        <tr valign=top>
-                            <td>
-                                <ul>
-                                    <li>2022/23: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                ESR 503 - Database Management Systems <span class="responsibility">[In
-                                    charge]</span><br>
-                                ESR 514 - Numerical Methods and Algorithms in RS and GIS <span
-                                    class="responsibility">[Subject Expert & In charge]</span><br>
-                            </td>
-                        </tr>
-                        <tr valign=top>
-                            <td>
-                                <ul>
-                                    <li>2019/20: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                ESR 514 - Numerical Methods and Algorithms in RS and GIS <span
-                                    class="responsibility">[Subject Expert & In charge]</span><br>
-                                IT 503 - Programming Laboratory I<br>
-                            </td>
-                        </tr>
-                        <tr valign=top>
-                            <td>
-                                <ul>
-                                    <li>2018/19: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                ESR 514 - Numerical Methods and Algorithms in RS and GIS <span
-                                    class="responsibility">[Subject Expert & In charge]</span><br>
-                                IT 508 - Document Markup Languages<br>
-                            </td>
-                        </tr>
-                    </table>
+                <h3>Peer-reviewed journal articles</h3>
+                <ol class="pubs">
+                    <li>
+                        <span class="pub-title">Reverberation-aware acoustic likelihood for audio-visual multi-object
+                            tracking in urban intelligent vehicles</span>
+                        <span class="pub-authors"><span class="me">T. R. Bandara</span>, A. K. Gostar, P. Abeysinghe,
+                            E. Asadi, A. Blair, R. Hoseinnezhad</span>
+                        <span class="pub-venue">IEEE/ACM Transactions on Audio, Speech, and Language Processing,
+                            2026</span>
+                        <span class="meta"><span class="tag pending">Under review</span><span class="tag">Impact
+                                Score 7.27, Q1</span></span>
+                    </li>
+                    <li>
+                        <span class="pub-title">Enhanced audio-visual multi-object tracking for intelligent
+                            vehicles</span>
+                        <span class="pub-authors"><span class="me">T. R. Bandara</span>, A. K. Gostar, P. Abeysinghe,
+                            E. Asadi, A. Blair, R. Hoseinnezhad</span>
+                        <span class="pub-venue">IEEE Transactions on Vehicular Technology, 2026</span>
+                        <span class="meta"><span class="tag pending">Under revision after first round of
+                                review</span><span class="tag">Impact Score 8.47, Q1</span></span>
+                    </li>
+                    <li>
+                        <span class="pub-title">Occlusion handling for intelligent vehicles using audio-visual
+                            multi-object tracking</span>
+                        <span class="pub-authors"><span class="me">T. R. Bandara</span>, A. K. Gostar, P. Abeysinghe,
+                            E. Asadi, R. Hoseinnezhad</span>
+                        <span class="pub-venue">IEEE Transactions on Intelligent Transportation Systems, vol. 27,
+                            no. 9, pp. 11578–11593, Sep. 2026</span>
+                        <span class="meta"><span class="tag published">Published</span><span class="tag">Impact Score
+                                11.53, Q1</span><a class="tag" href="https://doi.org/10.1109/TITS.2026.3697405"
+                                target="_blank" rel="noopener">DOI</a></span>
+                    </li>
+                    <li>
+                        <span class="pub-title">Revolutionizing spatial data analysis: Unveiling a cutting-edge
+                            approach for batch coordinate transformation</span>
+                        <span class="pub-authors">W. Buddhika, K. Premawansha, <span class="me">T. R. Bandara</span>,
+                            L. Samaranayake, V. Dayananda, C. Mudannayaka, S. Priyadarshani</span>
+                        <span class="pub-venue">Data Science and Management, vol. 6, no. 4, pp. 214–226, 2023</span>
+                        <span class="meta"><span class="tag published">Published</span><span class="tag">Impact Score
+                                9.48, Q1</span><a class="tag" href="https://doi.org/10.1016/j.dsm.2023.07.001"
+                                target="_blank" rel="noopener">DOI</a></span>
+                    </li>
+                    <li>
+                        <span class="pub-title">A novel self-learning approach to overcome incompatibility on
+                            TripAdvisor reviews</span>
+                        <span class="pub-authors">P. Abeysinghe, <span class="me">T. R. Bandara</span></span>
+                        <span class="pub-venue">Data Science and Management, vol. 5, no. 1, pp. 1–10, 2022</span>
+                        <span class="meta"><span class="tag published">Published</span><span class="tag award">2022 Best
+                                Paper Award</span><span class="tag">Impact Score 9.48, Q1</span><a class="tag"
+                                href="https://doi.org/10.1016/j.dsm.2022.02.001" target="_blank"
+                                rel="noopener">DOI</a></span>
+                    </li>
+                    <li>
+                        <span class="pub-title">Deep autoencoder-based image compression using multi-layer
+                            perceptrons</span>
+                        <span class="pub-authors"><span class="me">G. G. H. M. T. R. Bandara</span>,
+                            R. Siyambalapitiya</span>
+                        <span class="pub-venue">International Journal of Soft Computing and Engineering, vol. 9,
+                            no. 6, 2020</span>
+                        <span class="meta"><span class="tag published">Published</span><a class="tag"
+                                href="https://doi.org/10.35940/ijsce.E3357.039620" target="_blank"
+                                rel="noopener">DOI</a></span>
+                    </li>
+                </ol>
 
-                    <p><b>Temporary Lecturer</b><br>Department of Statistics & Computer Science, University of
-                        Peradeniya,
-                        Peradeniya, Sri Lanka</p>
-                    <table class="courses">
-                        <tr valign=top>
-                            <td>
-                                <ul>
-                                    <li>2019/20: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                CS 100 - Computer Applications (Practical) <span class="responsibility">[In
-                                    charge]</span><br>
-                                CS 104 - Structured Oriented Programming Practical<br>
-                                CS 202 - Data Structures Practical<br>
-                                CS 204 - Programming using DBMS<br>
-                                CS 303 - Operating System Concepts <span class="responsibility">[In charge]</span><br>
-                                CS 307 - Computer Graphics <span class="responsibility">[In charge]</span><br>
-                                CS 308 - Computer Graphics Programming <span class="responsibility">[In
-                                    charge]</span><br>
-                                CS 310 - Server-Side Web Programming <span class="responsibility">[Tutor]</span><br>
-                                CS 421 - Project in Computer Science II <span class="responsibility">[Tutor]</span><br>
-                            </td>
-                        </tr>
-                        <tr valign=top>
-                            <td>
-                                <ul>
-                                    <li>2018/19: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                BC 301 - Basic Computing <span class="responsibility">[In charge]</span><br>
-                                CS 104 - Structured Oriented Programming Practical<br>
-                                CS 105 - Object Oriented Programming Practical<br>
-                                CS 202 - Data Structures Practical<br>
-                                CS 308 - Computer Graphics Programming<br>
-                                CS 404 - Parallel processing <span class="responsibility">[Tutor]</span><br>
-                                CS 413 - Information and Network Security <span
-                                    class="responsibility">[Tutor]</span><br>
-                            </td>
-                        </tr>
-                    </table>
+                <h3>Peer-reviewed international conferences</h3>
+                <ol class="pubs conf">
+                    <li>
+                        <span class="pub-title">Reverberation-aware acoustic likelihood for audio-visual tracking in
+                            urban intelligent vehicles</span>
+                        <span class="pub-authors"><span class="me">T. R. Bandara</span>, A. K. Gostar, P. Abeysinghe,
+                            E. Asadi, A. Blair, R. Hoseinnezhad</span>
+                        <span class="pub-venue">15th Int. Conf. on Control, Automation and Information Sciences
+                            (ICCAIS), Kitakyushu, Japan, 2026</span>
+                        <span class="meta"><span class="tag published">Accepted</span></span>
+                    </li>
+                    <li>
+                        <span class="pub-title">Audio-visual fusion for intelligent situational awareness in driverless
+                            cars</span>
+                        <span class="pub-authors"><span class="me">T. R. Bandara</span>, A. K. Gostar, E. Asadi,
+                            R. Hoseinnezhad</span>
+                        <span class="pub-venue">5th Int. Conf. on Intelligent Systems &amp; Networks (ICISN), Hanoi,
+                            Vietnam, 2025, pp. 74–85, Springer</span>
+                        <span class="meta"><span class="tag published">Published</span><a class="tag"
+                                href="https://doi.org/10.1007/978-981-95-1746-6_9" target="_blank"
+                                rel="noopener">DOI</a></span>
+                    </li>
+                    <li>
+                        <span class="pub-title">Deep learning-based land cover classification for satellite images of
+                            Sri Lanka using ConvNets</span>
+                        <span class="pub-authors">S. Hettiarachchi, <span class="me">T. R. Bandara</span></span>
+                        <span class="pub-venue">5th IEEE Int. Conf. on Advancements in Computing (ICAC), Colombo,
+                            Sri Lanka, 2023, pp. 585–590</span>
+                        <span class="meta"><span class="tag published">Published</span><a class="tag"
+                                href="https://doi.org/10.1109/ICAC60630.2023.10417674" target="_blank"
+                                rel="noopener">DOI</a></span>
+                    </li>
+                    <li>
+                        <span class="pub-title">Modeling a digital twin to predict battery deterioration with lower
+                            prediction error in smart devices: From the Internet of Things sensor devices to
+                            self-driving cars</span>
+                        <span class="pub-authors"><span class="me">T. R. Bandara</span>, M. N. Halgamuge</span>
+                        <span class="pub-venue">48th Annual Conf. of the IEEE Industrial Electronics Society (IECON),
+                            Brussels, Belgium, 2022</span>
+                        <span class="meta"><span class="tag published">Published</span><a class="tag"
+                                href="https://doi.org/10.1109/IECON49645.2022.9968677" target="_blank"
+                                rel="noopener">DOI</a></span>
+                    </li>
+                </ol>
+                <p class="pubs-note">Impact Score and quartile from Resurchify (Scopus-based). Full list on
+                    <a href="https://scholar.google.com/citations?user=pzXXoZUAAAAJ&amp;hl=en" target="_blank"
+                        rel="noopener">Google Scholar</a>.</p>
+            </section>
 
-                    <p><b>Visiting Instructor</b><br>Centre for Distance and Continuing Education, University of
-                        Peradeniya,
-                        Peradeniya, Sri Lanka</p>
-                    <table class="courses">
-                        <tr valign=top>
-                            <td>
-                                <ul>
-                                    <li>2020 Batch: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                CLT 2104 - Basic ICT Skills of Advanced Certificate in Laboratory Technology
-                                <span class="responsibility">[Co-in-charge]</span><br>
-                            </td>
-                        </tr>
-                    </table>
+            <!-- Experience -->
+            <section id="experience">
+                <h2>Experience</h2>
+                <ol class="timeline" reversed>
+                    <li class="now"><span class="when">Aug 2024 – present</span><strong>Casual Sessional
+                            Academic</strong>, Mechanical, Manufacturing &amp; Mechatronics Engineering, School of
+                        Engineering, <a href="https://www.rmit.edu.au/" target="_blank" rel="noopener">RMIT
+                            University</a></li>
+                    <li class="now"><span class="when">Dec 2023 – present</span><strong>PhD Candidate</strong>, School
+                        of Engineering, RMIT University</li>
+                    <li><span class="when">Jan 2023 – Nov 2023</span><strong>Visiting Lecturer in Computing</strong>,
+                        Centre for Distance and Continuing Education, <a href="https://www.pdn.ac.lk/"
+                            target="_blank" rel="noopener">University of Peradeniya</a></li>
+                    <li><span class="when">Jul 2021 – Jul 2023</span><strong>Temporary Instructor and
+                            Researcher</strong>, <a href="http://www.ce.pdn.ac.lk/" target="_blank"
+                            rel="noopener">Department of Computer Engineering</a>, University of Peradeniya</li>
+                    <li><span class="when">Mar 2019 – Nov 2022</span><strong>Visiting Instructor and Subject
+                            Expert</strong>, <a href="http://www.pgis.pdn.ac.lk/" target="_blank"
+                            rel="noopener">Postgraduate Institute of Science</a>, University of Peradeniya</li>
+                    <li><span class="when">Mar 2019 – Feb 2021</span><strong>Temporary Lecturer in Computer
+                            Science</strong>, <a href="https://sci.pdn.ac.lk/scs/" target="_blank"
+                            rel="noopener">Department of Statistics &amp; Computer Science</a>, University of
+                        Peradeniya</li>
+                    <li><span class="when">Nov 2018 – Feb 2019</span><strong>Data Analytics Intern</strong>, FriMi
+                        Digital Bank, Nations Trust Bank PLC, Colombo</li>
+                    <li><span class="when">Nov 2014 – Feb 2019</span><strong>BSc (Hons) in Computer Science</strong>,
+                        Second Class (Upper Division), University of Peradeniya</li>
+                </ol>
+            </section>
 
-                    <p><b>Visiting Instructor</b><br>Department of Education, University of Peradeniya,
-                        Peradeniya, Sri Lanka</p>
-                    <table class="courses">
-                        <tr valign=top>
-                            <td>
-                                <ul>
-                                    <li>2018/19: </li>
-                                </ul>
-                            </td>
-                            <td>
-                                EDU 307 - ICT Database Systems (Lab)<br>
-                            </td>
-                        </tr>
-                    </table>
+            <!-- Teaching -->
+            <section id="teaching">
+                <h2>Teaching</h2>
+                <p>More than five years of university teaching across computer science and engineering, and
+                    mechatronics engineering. Open a role to see the subjects taught;
+                    <span class="lead">In charge</span> marks subjects he coordinated.</p>
 
+                <details open>
+                    <summary><span class="t">Casual Sessional Academic<span class="s">RMIT University, School of
+                                Engineering</span></span><span class="d">2024 – present</span></summary>
+                    <div class="courses">
+                        <dl>
+                            <dt>2024 – now</dt>
+                            <dd>MIET2362 Mechatronic Design: guiding undergraduate teams through the design,
+                                prototyping and implementation of systems integrating sensors, actuators and embedded
+                                control.</dd>
+                        </dl>
+                    </div>
+                </details>
 
-                </div>
-                <hr>
-                <!-- Ends: Teaching section -->
+                <details>
+                    <summary><span class="t">Visiting Lecturer in Computing<span class="s">University of Peradeniya,
+                                Centre for Distance and Continuing Education</span></span><span class="d">2023</span>
+                    </summary>
+                    <div class="courses">
+                        <dl>
+                            <dt>Semester I</dt>
+                            <dd>DCE 1105 Data Management<br>DCE 1107 Programming Laboratory <span class="lead">In
+                                    charge</span></dd>
+                            <dt>Semester II</dt>
+                            <dd>DCE 1209 Software Development Processes <span class="lead">In charge</span><br>DCE 1210
+                                Web Technologies <span class="lead">In charge</span></dd>
+                        </dl>
+                    </div>
+                </details>
 
-                <!-- Begins: last updated -->
-                <footer>
-                    <p align="left" id="last-updated"></p>
-                </footer>
-                <!-- Ends: last updated -->
-            </div>
+                <details>
+                    <summary><span class="t">Temporary Instructor<span class="s">University of Peradeniya, Department
+                                of Computer Engineering</span></span><span class="d">2021 – 2023</span></summary>
+                    <div class="courses">
+                        <dl>
+                            <dt>Jan 2023</dt>
+                            <dd>CO 225 Software Construction <span class="lead">In charge</span><br>CO 326 Industrial
+                                Networks<br>CO 328 Software Engineering <span class="lead">In charge</span><br>CO 544
+                                Machine Learning and Data Mining <span class="lead">In charge</span></dd>
+                            <dt>Sep 2022</dt>
+                            <dd>CO 222 Programming Methodology <span class="lead">In charge</span><br>CO 323 Computer
+                                Communication Networks II<br>CO 521 Compilers<br>CO 541 Artificial Intelligence <span
+                                    class="lead">In charge</span></dd>
+                            <dt>May 2022</dt>
+                            <dd>CO 227 Computer Engineering Project (Scrum Master for five teams)<br>CO 423 Software
+                                Project Management <span class="lead">In charge</span></dd>
+                            <dt>Jan 2022</dt>
+                            <dd>CO 225 Software Construction <span class="lead">In charge</span><br>CO 541 Artificial
+                                Intelligence <span class="lead">In charge</span><br>CO 543 Image Processing <span
+                                    class="lead">In charge</span><br>CO 544 Machine Learning and Data Mining <span
+                                    class="lead">In charge</span></dd>
+                            <dt>Jun 2021</dt>
+                            <dd>CO 326 Industrial Networks<br>CO 327 Operating Systems<br>CO 542 Neural Networks and
+                                Fuzzy Systems<br>CO 543 Image Processing <span class="lead">In charge</span><br>CO 544
+                                Machine Learning and Data Mining <span class="lead">In charge</span></dd>
+                        </dl>
+                    </div>
+                </details>
 
-        </div>
+                <details>
+                    <summary><span class="t">Visiting Instructor and Subject Expert<span class="s">University of
+                                Peradeniya, Postgraduate Institute of Science (MSc programs)</span></span><span
+                            class="d">2019 – 2022</span></summary>
+                    <div class="courses">
+                        <dl>
+                            <dt>2022/23</dt>
+                            <dd>ESR 503 Database Management Systems <span class="lead">In charge</span><br>ESR 514
+                                Numerical Methods and Algorithms in RS and GIS <span class="lead">In charge</span></dd>
+                            <dt>2019/20</dt>
+                            <dd>ESR 514 Numerical Methods and Algorithms in RS and GIS <span class="lead">In
+                                    charge</span><br>IT 503 Programming Laboratory I</dd>
+                            <dt>2018/19</dt>
+                            <dd>ESR 514 Numerical Methods and Algorithms in RS and GIS <span class="lead">In
+                                    charge</span><br>IT 508 Document Markup Languages</dd>
+                        </dl>
+                    </div>
+                </details>
+
+                <details>
+                    <summary><span class="t">Temporary Lecturer in Computer Science<span class="s">University of
+                                Peradeniya, Department of Statistics &amp; Computer Science</span></span><span
+                            class="d">2019 – 2021</span></summary>
+                    <div class="courses">
+                        <dl>
+                            <dt>2019/20</dt>
+                            <dd>CS 100 Computer Applications <span class="lead">In charge</span><br>CS 104 Structured
+                                Programming Practical<br>CS 202 Data Structures Practical<br>CS 204 Programming using
+                                DBMS<br>CS 303 Operating System Concepts <span class="lead">In charge</span><br>CS 307
+                                Computer Graphics <span class="lead">In charge</span><br>CS 308 Computer Graphics
+                                Programming <span class="lead">In charge</span><br>CS 310 Server-Side Web Programming
+                                (tutor)<br>CS 421 Project in Computer Science II (tutor)</dd>
+                            <dt>2018/19</dt>
+                            <dd>BC 301 Basic Computing <span class="lead">In charge</span><br>CS 104 Structured
+                                Programming Practical<br>CS 105 Object Oriented Programming Practical<br>CS 202 Data
+                                Structures Practical<br>CS 308 Computer Graphics Programming<br>CS 404 Parallel
+                                Processing (tutor)<br>CS 413 Information and Network Security (tutor)</dd>
+                        </dl>
+                    </div>
+                </details>
+
+                <details>
+                    <summary><span class="t">Visiting Instructor<span class="s">University of Peradeniya, Faculty of
+                                Arts and Centre for Distance and Continuing Education</span></span><span
+                            class="d">2019 – 2021</span></summary>
+                    <div class="courses">
+                        <dl>
+                            <dt>2020</dt>
+                            <dd>CLT 2104 Basic ICT Skills, Advanced Certificate in Laboratory Technology
+                                (co-in-charge)</dd>
+                            <dt>2018/19</dt>
+                            <dd>EDU 307 ICT Database Systems (laboratory)</dd>
+                        </dl>
+                    </div>
+                </details>
+            </section>
+
+            <!-- Service & awards -->
+            <section id="service">
+                <h2>Service &amp; awards</h2>
+
+                <h3>Awards and scholarships</h3>
+                <ul class="plain">
+                    <li>DECRA STEM Scholarship, RMIT University (2023 – 2026)</li>
+                    <li>RMIT International Tuition Fee Scholarship (2023 – 2027)</li>
+                    <li>Best Paper Award, <em>Data Science and Management</em> (2022)</li>
+                </ul>
+
+                <h3>Peer review</h3>
+                <ul class="plain">
+                    <li><em>IEEE Transactions on Aerospace and Electronic Systems</em> (2026)</li>
+                </ul>
+
+                <h3>Leadership and outreach</h3>
+                <ul class="plain">
+                    <li>Quality Assurance coordinator at department and faculty levels, Department of Computer
+                        Engineering, University of Peradeniya (2021 – 2023)</li>
+                    <li>Coordinator, CO542 Neural Networks Reading Group, University of Peradeniya (2021)</li>
+                    <li>Resource person, Database Management short courses for a UNDP environmental
+                        information-management project, Postgraduate Institute of Science (2019)</li>
+                    <li>Organising committee member: PGIS Research Congress (2020); International Conference on
+                        Environmental and Medical Statistics (2020); Science Industry Day (2019); Faculty of Science
+                        Congress (2019)</li>
+                </ul>
+            </section>
+
+            <footer>
+                <p id="last-updated"></p>
+            </footer>
+        </main>
     </div>
-    <!-- Ends: main container -->
 
     <script>
-        // Scroll to the top of the page
-        function scrollTop() {
-            document.body.scrollTop = 0;
-            document.documentElement.scrollTop = 0;
-            // Change url
-            //window.history.pushState("object or string", "Title", "/");
-            window.history.replaceState(null, '', '/homepage/');
-        }
+        // "Last updated" date from the file's modification time
+        (function () {
+            var d = new Date(document.lastModified);
+            var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            document.getElementById("last-updated").textContent =
+                "Last updated " + d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
+        })();
 
-        // Scroll to the about section
-        function urlChangeAbout() {
-            var element = document.getElementById('about');
-            var header_offset = 55;
-            var element_position = element.getBoundingClientRect().top;
-            var offset_position = element_position + window.pageYOffset - header_offset;
-
-            window.scrollTo({
-                top: offset_position,
-                behavior: "smooth"
+        // Highlight the section currently in view in the sidebar
+        (function () {
+            if (!("IntersectionObserver" in window)) return;
+            var links = {};
+            document.querySelectorAll('.side nav a').forEach(function (a) {
+                links[a.getAttribute('href').slice(1)] = a;
             });
-            // Change url
-            //window.history.pushState("object or string", "Title", "/about");
-            window.history.replaceState(null, '', '/homepage/about');
-        }
-
-        // Scroll to the research section
-        function urlChangeResearch() {
-            var element = document.getElementById('research');
-            var header_offset = 55;
-            var element_position = element.getBoundingClientRect().top;
-            var offset_position = element_position + window.pageYOffset - header_offset;
-
-            window.scrollTo({
-                top: offset_position,
-                behavior: "smooth"
-            });
-            // Change url
-            //window.history.pushState("object or string", "Title", "/research");
-            window.history.replaceState(null, '', '/homepage/research');
-        }
-
-        // Scroll to the activites section
-        function urlChangeActivities() {
-            var element = document.getElementById('activities');
-            var header_offset = 55;
-            var element_position = element.getBoundingClientRect().top;
-            var offset_position = element_position + window.pageYOffset - header_offset;
-
-            window.scrollTo({
-                top: offset_position,
-                behavior: "smooth"
-            });
-            // Change url
-            //window.history.pushState("object or string", "Title", "/activities");
-            window.history.replaceState(null, '', '/homepage/activities');
-        }
-
-        // Scroll to the teaching section
-        function urlChangeTeaching() {
-            var element = document.getElementById('teaching');
-            var header_offset = 55;
-            var element_position = element.getBoundingClientRect().top;
-            var offset_position = element_position + window.pageYOffset - header_offset;
-
-            window.scrollTo({
-                top: offset_position,
-                behavior: "smooth"
-            });
-            // Change url
-            //window.history.pushState("object or string", "Title", "/teaching");
-            window.history.replaceState(null, '', '/homepage/teaching');
-        }
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        Object.values(links).forEach(function (a) { a.removeAttribute('aria-current'); });
+                        if (links[e.target.id]) links[e.target.id].setAttribute('aria-current', 'true');
+                    }
+                });
+            }, { rootMargin: "-30% 0px -60% 0px" });
+            document.querySelectorAll('main section').forEach(function (s) { observer.observe(s); });
+        })();
     </script>
-
-    <script>
-        var x = new Date(document.lastModified);
-        var date = 'Last updated on ' + x.getFullYear() + '/' + (x.getMonth() + 1) + '/' + x.getDate();
-        document.getElementById("last-updated").innerHTML = date;
-    </script>
-
 </body>
 
 </html>
