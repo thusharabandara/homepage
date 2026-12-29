@@ -66,8 +66,8 @@ main:has(.name) .portrait{margin-top:6px}
 .year>h2{position:absolute;right:0;top:16px;margin:0;font-size:2rem;color:var(--year)}
 .pubs{padding-right:0}
 .year .pubs{padding-right:95px}
-.pub{display:grid;grid-template-columns:103px 1fr;gap:30px;margin-bottom:24px;scroll-margin-top:70px}
-.pub-pic{aspect-ratio:16/10;border-radius:4px;box-shadow:var(--shadow)}
+.pub{display:grid;grid-template-columns:160px 1fr;gap:30px;margin-bottom:24px;scroll-margin-top:70px}
+.pub-pic{aspect-ratio:16/9;background-size:contain;background-color:#fff;border-radius:4px;box-shadow:var(--shadow)}
 .pub-badge{align-self:start;background:var(--accent);color:var(--on-accent);border-radius:4px;padding:5px 6px;text-align:center;font-size:.8rem;font-weight:500}
 .pub-body{min-width:0}
 .pub h3{font-size:1rem;font-weight:500;line-height:1.5;margin:0}
