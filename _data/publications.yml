@@ -112,7 +112,7 @@
   badge: "IEEE ICAC"
 
 - key: abeysinghe2022selflearning
-  image: review-sentiment.svg
+  image: review-sentiment.png
   type: journal
   title: "A novel self-learning approach to overcome incompatibility on TripAdvisor reviews"
   authors: ["P. Abeysinghe", "T. R. Bandara"]
