@@ -139,6 +139,7 @@
   badge: "IEEE IECON"
 
 - key: bandara2020autoencoder
+  image: autoencoder-image-compression.png
   type: journal
   title: "Deep autoencoder-based image compression using multi-layer perceptrons"
   authors: ["G. G. H. M. T. R. Bandara", "R. Siyambalapitiya"]
