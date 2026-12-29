@@ -46,6 +46,12 @@ main::after{content:"";display:block;clear:both}
 .pic{background-size:cover;background-position:center;background-repeat:no-repeat}
 .portrait{float:right;width:25%;aspect-ratio:3/4;margin:12px 0 16px 30px;border-radius:4px;box-shadow:var(--shadow)}
 
+/* About page: tighter spacing */
+main:has(.name){padding-top:30px!important;font-size:1.0625rem;line-height:1.45}
+main:has(.name) :is(p,ul){margin-bottom:.7rem;text-wrap:pretty}
+main:has(.name) .name{margin-bottom:.25rem}
+main:has(.name) .portrait{margin-top:6px}
+
 .group{text-align:right;color:var(--year);font-size:2rem;border-bottom:1px solid var(--rule);padding-bottom:4px;margin:2rem 0 1rem}
 .cards{columns:3;column-gap:10px}
 .card{display:block;break-inside:avoid;margin-bottom:10px;padding-bottom:20px;background:var(--box);color:var(--text);border-radius:4px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s}
@@ -123,6 +129,9 @@ footer a{color:inherit;font-weight:500;text-decoration:underline;text-underline-
 @media (max-width:520px){
   .social{gap:8px}
   .portrait{float:none;width:60%;margin:0 0 20px}
+  main:has(.name){display:flex;flex-direction:column}
+  main:has(.name) :is(.name,.tagline){order:-1}
+  main:has(.name) .portrait{margin:0 0 14px}
   .cards{columns:1}
   .pub{grid-template-columns:1fr;gap:10px}
   .pub-pic{width:140px}
