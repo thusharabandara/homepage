@@ -44,7 +44,7 @@ main::after{content:"";display:block;clear:both}
 .subtitle{color:var(--muted);font-weight:400}
 .name{font-size:2.5rem}
 .pic{background-size:cover;background-position:center;background-repeat:no-repeat}
-.portrait{float:right;width:20%;aspect-ratio:3/4;margin:12px 0 16px 30px;border-radius:4px;box-shadow:var(--shadow)}
+.portrait{float:right;width:25%;aspect-ratio:3/4;margin:12px 0 16px 30px;border-radius:4px;box-shadow:var(--shadow)}
 
 .group{text-align:right;color:var(--year);font-size:2rem;border-bottom:1px solid var(--rule);padding-bottom:4px;margin:2rem 0 1rem}
 .cards{columns:3;column-gap:10px}
