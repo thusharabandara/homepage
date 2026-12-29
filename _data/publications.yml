@@ -128,7 +128,7 @@
   badge: "DSM"
 
 - key: bandara2022digitaltwin
-  image: battery-digital-twin.svg
+  image: battery-digital-twin.png
   type: conference
   title: "Modeling a digital twin to predict battery deterioration with lower prediction error in smart devices: From the Internet of Things sensor devices to self-driving cars"
   authors: ["T. R. Bandara", "M. N. Halgamuge"]
