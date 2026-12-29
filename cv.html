@@ -1,0 +1,23 @@
+---
+layout: page
+title: cv
+description: Curriculum vitae of Thushara R. Bandara.
+---
+{% for s in site.data.cv %}
+<section class="box">
+  <h2>{{ s.title }}</h2>
+  {% if s.layout == "table" %}
+  <dl class="table">{% for i in s.items %}<div><dt>{{ i.name }}</dt><dd>{{ i.value }}</dd></div>{% endfor %}</dl>
+  {% elsif s.layout == "time" %}
+  {% for i in s.items %}
+  <div class="entry">
+    <div><span class="date">{{ i.date }}</span></div>
+    <div><h3>{{ i.title }}</h3><p>{{ i.place }}</p>{% if i.notes %}<ul>{% for n in i.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}</div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <ul>{% for i in s.items %}<li>{{ i | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+{% endfor %}
+<p>See also my <a href="{{ '/publications/' | relative_url }}">publications</a> and <a href="{{ '/teaching/' | relative_url }}">teaching experience</a>.</p>

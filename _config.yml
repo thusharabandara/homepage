@@ -1,0 +1,33 @@
+# Site-wide settings. Restart "jekyll serve" after changing this file.
+title: Thushara R. Bandara
+first_name: Thushara
+last_name: R. Bandara
+description: >-
+  PhD candidate at RMIT University working on audio-visual fusion and
+  multi-object tracking for intelligent vehicles.
+url: https://thusharabandara.github.io
+baseurl: /homepage
+google_analytics: G-640J3WBQXP
+github_username: thusharabandara
+
+# Menu order. Add or remove a line to change the menu.
+menu:
+  - { name: about, link: / }
+  - { name: projects, link: /projects/ }
+  - { name: publications, link: /publications/ }
+  - { name: teaching, link: /teaching/ }
+  - { name: repos, link: /repos/ }
+  - { name: cv, link: /cv/ }
+
+permalink: pretty
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

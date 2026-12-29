@@ -1,0 +1,27 @@
+---
+layout: page
+title: teaching
+subtitle: More than five years of university teaching in computer science, computer engineering and mechatronics.
+description: University teaching experience of Thushara R. Bandara.
+---
+{% for r in site.data.teaching %}
+<section class="box role">
+  <header>
+    <div>
+      <h2>{{ r.title }}</h2>
+      <p class="place">{{ r.unit }}<br>{{ r.org }}</p>
+    </div>
+    {% if r.period %}<span class="date">{{ r.period }}</span>{% endif %}
+  </header>
+  {% if r.description %}<p>{{ r.description }}</p>{% endif %}
+  {% for t in r.terms %}
+  <div class="term">
+    <h3>{{ t.term }}</h3>
+    <ul>
+      {% for c in t.courses %}<li><span class="code">{{ c.code }}</span><span>{{ c.name }}{% if c.role %} <span class="tag">{{ c.role }}</span>{% endif %}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}

@@ -1,0 +1,123 @@
+# Roles, newest first. Each term lists its courses. "role" on a course is
+# optional and appears as a small label. To add a term, copy a "- term:" block.
+- title: Casual Sessional Academic (Tutor in Mechatronics)
+  org: RMIT University, Melbourne
+  unit: School of Engineering
+  period: Aug 2024 – present
+  description: >-
+    I guide undergraduate teams through the design, prototyping and implementation of
+    mechatronic systems that integrate sensors, actuators and embedded control.
+  terms:
+    - term: 2024 – present
+      courses:
+        - { code: MIET2362, name: Mechatronic Design, role: Tutor }
+
+- title: Visiting Lecturer in Computing
+  org: University of Peradeniya, Sri Lanka
+  unit: Centre for Distance and Continuing Education
+  period: Jan 2023 – Nov 2023
+  description: Diploma in Computing and Electronics.
+  terms:
+    - term: Semester I
+      courses:
+        - { code: DCE 1105, name: Data Management }
+        - { code: DCE 1107, name: Programming Laboratory, role: In charge }
+    - term: Semester II
+      courses:
+        - { code: DCE 1209, name: Software Development Processes, role: In charge }
+        - { code: DCE 1210, name: Web Technologies, role: In charge }
+
+- title: Temporary Instructor
+  org: University of Peradeniya, Sri Lanka
+  unit: Department of Computer Engineering
+  period: Jul 2021 – Jul 2023
+  description: >-
+    I designed laboratory sessions linking theory to hands-on implementation, coordinated the
+    Neural Networks Reading Group and was Scrum Master for five undergraduate software project teams.
+  terms:
+    - term: Jan 2023
+      courses:
+        - { code: CO 225, name: Software Construction, role: In charge }
+        - { code: CO 326, name: "Computer Systems Engineering: Industrial Networks" }
+        - { code: CO 328, name: Software Engineering, role: In charge }
+        - { code: CO 544, name: Machine Learning and Data Mining, role: In charge }
+    - term: Sep 2022
+      courses:
+        - { code: CO 222, name: Programming Methodology, role: In charge }
+        - { code: CO 323, name: Computer Communication Networks II }
+        - { code: CO 521, name: Compilers }
+        - { code: CO 541, name: Artificial Intelligence, role: In charge }
+    - term: May 2022
+      courses:
+        - { code: CO 227, name: Computer Engineering Project, role: Scrum Master }
+        - { code: CO 423, name: Software Project Management, role: In charge }
+    - term: Jan 2022
+      courses:
+        - { code: CO 225, name: Software Construction }
+        - { code: CO 541, name: Artificial Intelligence }
+        - { code: CO 543, name: Image Processing, role: In charge }
+        - { code: CO 544, name: Machine Learning and Data Mining, role: In charge }
+    - term: Jun 2021
+      courses:
+        - { code: CO 326, name: "Computer Systems Engineering: Industrial Networks" }
+        - { code: CO 327, name: Operating Systems }
+        - { code: CO 542, name: Neural Networks and Fuzzy Systems }
+        - { code: CO 543, name: Image Processing }
+        - { code: CO 544, name: Machine Learning and Data Mining }
+
+- title: Visiting Instructor and Subject Expert
+  org: University of Peradeniya, Sri Lanka
+  unit: Postgraduate Institute of Science
+  period: Mar 2019 – Nov 2022
+  description: MSc programs in GIS and Remote Sensing, and in IT.
+  terms:
+    - term: 2022/23
+      courses:
+        - { code: ESR 503, name: Database Management Systems, role: In charge }
+        - { code: ESR 514, name: Numerical Methods and Algorithms in RS and GIS, role: Subject expert and in charge }
+    - term: 2019/20
+      courses:
+        - { code: ESR 514, name: Numerical Methods and Algorithms in RS and GIS, role: Subject expert and in charge }
+        - { code: IT 503, name: Programming Laboratory I }
+    - term: 2018/19
+      courses:
+        - { code: ESR 514, name: Numerical Methods and Algorithms in RS and GIS, role: Subject expert and in charge }
+        - { code: IT 508, name: Document Markup Languages }
+
+- title: Temporary Lecturer
+  org: University of Peradeniya, Sri Lanka
+  unit: Department of Statistics and Computer Science
+  period: Mar 2019 – Feb 2021
+  description: Theory and laboratory courses across all four levels of the BSc (Hons) in Computer Science.
+  terms:
+    - term: 2019/20
+      courses:
+        - { code: CS 100, name: Computer Applications (Practical), role: In charge }
+        - { code: CS 104, name: Structured Oriented Programming Practical }
+        - { code: CS 202, name: Data Structures Practical }
+        - { code: CS 204, name: Programming using DBMS }
+        - { code: CS 303, name: Operating System Concepts, role: In charge }
+        - { code: CS 307, name: Computer Graphics, role: In charge }
+        - { code: CS 308, name: Computer Graphics Programming, role: In charge }
+        - { code: CS 310, name: Server-Side Web Programming, role: Tutor }
+        - { code: CS 421, name: Project in Computer Science II, role: Tutor }
+    - term: 2018/19
+      courses:
+        - { code: BC 301, name: Basic Computing, role: In charge }
+        - { code: CS 104, name: Structured Oriented Programming Practical }
+        - { code: CS 105, name: Object Oriented Programming Practical }
+        - { code: CS 202, name: Data Structures Practical }
+        - { code: CS 308, name: Computer Graphics Programming }
+        - { code: CS 404, name: Parallel Processing, role: Tutor }
+        - { code: CS 413, name: Information and Network Security, role: Tutor }
+
+- title: Visiting Instructor
+  org: University of Peradeniya, Sri Lanka
+  unit: Centre for Distance and Continuing Education, and Department of Education
+  terms:
+    - term: 2020 batch
+      courses:
+        - { code: CLT 2104, name: Basic ICT Skills (Advanced Certificate in Laboratory Technology), role: Co-in-charge }
+    - term: 2018/19
+      courses:
+        - { code: EDU 307, name: ICT Database Systems (Lab) }

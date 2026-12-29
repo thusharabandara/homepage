@@ -1,0 +1,87 @@
+# Each block is one card on the cv page.
+#   layout: table  -> name / value rows
+#   layout: time   -> date, title, place and optional notes
+#   layout: list   -> bullet points
+- title: General Information
+  layout: table
+  items:
+    - { name: Full Name, value: Thushara R. Bandara }
+    - { name: Position, value: "PhD Candidate, School of Engineering, RMIT University" }
+    - { name: Languages, value: "English (professional), Sinhala (native)" }
+
+- title: Education
+  layout: time
+  items:
+    - date: Dec 2023 – present
+      title: PhD in Mechanical, Manufacturing and Mechatronic Engineering
+      place: RMIT University, Melbourne, Australia
+      notes:
+        - "Thesis: Multi-Modal Information Fusion for Situational Awareness in Dynamic Environments. Submission expected in early January 2027."
+        - "Supervisors: Dr Amirali K. Gostar, Dr Ehsan Asadi, Prof. Reza Hoseinnezhad."
+    - date: Nov 2014 – Feb 2019
+      title: BSc (Hons) in Computer Science, Second Class (Upper Division)
+      place: University of Peradeniya, Sri Lanka
+      notes:
+        - "Thesis: Deep Autoencoder-Based Image Compression using Multi-layer Perceptrons."
+        - "Supervisor: Dr R. Siyambalapitiya."
+
+- title: Experience
+  layout: time
+  items:
+    - date: 2026 – present
+      title: Founder and Full-Stack Developer
+      place: Practoria
+    - date: Aug 2024 – present
+      title: Casual Sessional Academic
+      place: School of Engineering, RMIT University, Australia
+    - date: Dec 2023 – present
+      title: Doctoral Researcher
+      place: School of Engineering, RMIT University, Australia
+    - date: Jan 2023 – Nov 2023
+      title: Visiting Lecturer in Computing
+      place: Centre for Distance and Continuing Education, University of Peradeniya, Sri Lanka
+    - date: Jul 2021 – Jul 2023
+      title: Temporary Instructor and Researcher
+      place: Department of Computer Engineering, University of Peradeniya, Sri Lanka
+    - date: Mar 2019 – Nov 2022
+      title: Visiting Instructor and Subject Expert
+      place: Postgraduate Institute of Science, University of Peradeniya, Sri Lanka
+    - date: Mar 2019 – Feb 2021
+      title: Temporary Lecturer
+      place: Department of Statistics and Computer Science, University of Peradeniya, Sri Lanka
+    - date: Nov 2018 – Feb 2019
+      title: Data Analytics Intern
+      place: FriMi Digital Bank, Nations Trust Bank PLC, Sri Lanka
+
+- title: Awards and Scholarships
+  layout: time
+  items:
+    - { date: 2023 – 2026, title: DECRA STEM Scholarship, place: RMIT University }
+    - { date: 2023 – 2027, title: RMIT International Tuition Fee Scholarship, place: RMIT University }
+    - { date: "2022", title: Best Paper Award, place: "Data Science and Management, Elsevier/KeAi" }
+
+- title: Technical Skills
+  layout: table
+  items:
+    - { name: Programming, value: "Python, MATLAB, R, JavaScript, TypeScript, C, C++, Java, SQL, Bash" }
+    - { name: Data and modelling, value: "Multi-source data fusion, Bayesian estimation, sequential Monte Carlo, statistical analysis, physics-based simulation, pandas, NumPy" }
+    - { name: Machine learning, value: "PyTorch, TensorFlow/Keras, scikit-learn, OpenCV" }
+    - { name: Web, value: "React, Next.js, Node.js, Tailwind CSS, Django, Flask, Spring, Laravel, REST APIs" }
+    - { name: Databases, value: "PostgreSQL, MySQL, Prisma ORM" }
+    - { name: Tools, value: "Tableau, Power BI, D3.js, Recharts, Linux, Git, Heroku, LaTeX" }
+
+- title: Professional Service and Leadership
+  layout: list
+  items:
+    - "Peer reviewer, IEEE Transactions on Aerospace and Electronic Systems (2026)"
+    - "Quality Assurance coordinator at department and faculty levels, Department of Computer Engineering, University of Peradeniya (2021–2023)"
+    - "Administrator of the department's course management, document management and filing systems (2021–2023)"
+    - "Coordinator, CO542 Neural Networks Reading Group, University of Peradeniya (2021)"
+    - "Resource person, Database Management short courses for a UNDP environmental information-management project, Postgraduate Institute of Science (2019)"
+    - "Organising committee member: PGIS Research Congress (2020), ICEMS (2020), Science Industry Day (2019), Opening Ceremony of the New Statistics and Computer Science Building (2019), Faculty of Science Congress (2019)"
+
+- title: Certifications
+  layout: list
+  items:
+    - "[Introduction to Self-Driving Cars](https://www.coursera.org/account/accomplishments/certificate/MAG6XSZ93KZ3), University of Toronto, Coursera (2020)"
+    - "[Deep Learning Specialization](https://www.coursera.org/account/accomplishments/specialization/certificate/Y8X4GKTR9DN3), DeepLearning.AI, Coursera (2020)"

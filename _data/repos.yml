@@ -1,0 +1,4 @@
+# The repos page asks GitHub for your public repositories when it opens, so new
+# repositories appear by themselves. Forks are left out.
+featured: []        # names to show first, e.g. [homepage, another-repo]
+hide: []            # names to leave out

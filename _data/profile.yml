@@ -1,0 +1,17 @@
+# Photo, contact links and the ways your name appears in author lists.
+photo: profile.jpg          # file in assets/img/
+photo_alt: Portrait of Thushara R. Bandara
+email: thushara.ranjana.bandara@rmit.edu.au
+
+# "icon" is a file name in _includes/icons/ (without .svg)
+links:
+  - { name: ORCID, icon: orcid, url: "https://orcid.org/0000-0003-4509-5624" }
+  - { name: Google Scholar, icon: google-scholar, url: "https://scholar.google.com/citations?user=pzXXoZUAAAAJ&hl=en" }
+  - { name: ResearchGate, icon: researchgate, url: "https://www.researchgate.net/profile/Thushara-Bandara" }
+  - { name: GitHub, icon: github, url: "https://github.com/thusharabandara" }
+  - { name: LinkedIn, icon: linkedin, url: "https://www.linkedin.com/in/thusharabandara/" }
+  - { name: X, icon: x-twitter, url: "https://twitter.com/TRBandara" }
+  - { name: Medium, icon: medium, url: "https://medium.com/@thusharabandara" }
+
+# These names are underlined in publication author lists.
+my_names: ["T. R. Bandara", "G. G. H. M. T. R. Bandara"]

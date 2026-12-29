@@ -1,0 +1,152 @@
+# HOW TO ADD A PUBLICATION
+# Copy this block, paste it under this comment, remove the "# " at the start of
+# each line and fill it in. Sorting by year, the buttons and the BibTeX entry are
+# automatic. Delete any optional line you don't need.
+#
+# - key: bandara2027example          # unique, no spaces
+#   type: journal                    # journal or conference
+#   title: "Title of the paper"
+#   authors: ["T. R. Bandara", "A. K. Gostar"]
+#   venue: "IEEE Transactions on Something"
+#   year: 2027
+#   details: "vol. 1, no. 2"         # optional, shown after the venue
+#   volume: 1                        # optional, used in BibTeX
+#   number: 2                        # optional, used in BibTeX
+#   pages: "1-10"                    # optional
+#   status: "Under review"           # optional, remove once published
+#   doi: "10.1109/xxxx"              # optional, gives the HTML button
+#   pdf: "https://..."               # optional, gives the PDF button
+#   preprint: "https://arxiv.org/..." # optional
+#   code: "https://github.com/..."   # optional
+#   award: "Best Paper Award"        # optional
+#   impact: "Impact Score 5.0, Q1"   # optional
+#   image: "my-figure.png"           # optional, file in assets/img/publications/
+#   badge: "IEEE XYZ"                # shown when there is no image
+#   abstract: "Text of the abstract" # optional, gives the ABS button
+
+- key: bandara2026taslp
+  image: reverberation.svg
+  type: journal
+  title: "Reverberation-aware acoustic likelihood for audio-visual multi-object tracking in urban intelligent vehicles"
+  authors: ["T. R. Bandara", "A. K. Gostar", "P. Abeysinghe", "E. Asadi", "A. Blair", "R. Hoseinnezhad"]
+  venue: "IEEE/ACM Transactions on Audio, Speech, and Language Processing"
+  year: 2026
+  status: "Under review"
+  impact: "Impact Score 7.27, Q1"
+  badge: "IEEE/ACM TASLP"
+
+- key: bandara2026tvt
+  image: merged-sources.svg
+  type: journal
+  title: "Enhanced audio-visual multi-object tracking for intelligent vehicles"
+  authors: ["T. R. Bandara", "A. K. Gostar", "P. Abeysinghe", "E. Asadi", "A. Blair", "R. Hoseinnezhad"]
+  venue: "IEEE Transactions on Vehicular Technology"
+  year: 2026
+  status: "Under revision"
+  impact: "Impact Score 8.47, Q1"
+  badge: "IEEE TVT"
+
+- key: bandara2026tits
+  image: occlusion-tracking.svg
+  type: journal
+  title: "Occlusion handling for intelligent vehicles using audio-visual multi-object tracking"
+  authors: ["T. R. Bandara", "A. K. Gostar", "P. Abeysinghe", "E. Asadi", "R. Hoseinnezhad"]
+  venue: "IEEE Transactions on Intelligent Transportation Systems"
+  year: 2026
+  details: "vol. 27, no. 9, pp. 11578–11593, Sep."
+  volume: 27
+  number: 9
+  pages: "11578--11593"
+  doi: "10.1109/TITS.2026.3697405"
+  impact: "Impact Score 11.53, Q1"
+  badge: "IEEE T-ITS"
+
+- key: bandara2026iccais
+  image: reverberation.svg
+  type: conference
+  title: "Reverberation-aware acoustic likelihood for audio-visual tracking in urban intelligent vehicles"
+  authors: ["T. R. Bandara", "A. K. Gostar", "P. Abeysinghe", "E. Asadi", "A. Blair", "R. Hoseinnezhad"]
+  venue: "15th International Conference on Control, Automation and Information Sciences (ICCAIS)"
+  details: "Kitakyushu, Japan, Nov."
+  year: 2026
+  status: "Presented"
+  badge: "ICCAIS"
+
+- key: bandara2025icisn
+  image: occlusion-tracking.svg
+  type: conference
+  title: "Audio-visual fusion for intelligent situational awareness in driverless cars"
+  authors: ["T. R. Bandara", "A. K. Gostar", "E. Asadi", "R. Hoseinnezhad"]
+  venue: "5th International Conference on Intelligent Systems & Networks (ICISN)"
+  details: "Hanoi, Vietnam, pp. 74–85, Springer Nature Singapore, Mar."
+  year: 2025
+  pages: "74--85"
+  doi: "10.1007/978-981-95-1746-6_9"
+  badge: "ICISN"
+
+- key: buddhika2023spatial
+  image: coordinate-transformation.svg
+  type: journal
+  title: "Revolutionizing spatial data analysis: Unveiling a cutting-edge approach for batch coordinate transformation"
+  authors: ["W. Buddhika", "K. Premawansha", "T. R. Bandara", "L. Samaranayake", "V. Dayananda", "C. Mudannayaka", "S. Priyadarshani"]
+  venue: "Data Science and Management"
+  year: 2023
+  details: "vol. 6, no. 4, pp. 214–226"
+  volume: 6
+  number: 4
+  pages: "214--226"
+  doi: "10.1016/j.dsm.2023.07.001"
+  impact: "Impact Score 9.48, Q1"
+  badge: "DSM"
+
+- key: hettiarachchi2023landcover
+  image: land-cover.svg
+  type: conference
+  title: "Deep learning-based land cover classification for satellite images of Sri Lanka using ConvNets"
+  authors: ["S. Hettiarachchi", "T. R. Bandara"]
+  venue: "5th IEEE International Conference on Advancements in Computing (ICAC)"
+  details: "Colombo, Sri Lanka, pp. 585–590"
+  year: 2023
+  pages: "585--590"
+  doi: "10.1109/ICAC60630.2023.10417674"
+  badge: "IEEE ICAC"
+
+- key: abeysinghe2022selflearning
+  image: review-sentiment.svg
+  type: journal
+  title: "A novel self-learning approach to overcome incompatibility on TripAdvisor reviews"
+  authors: ["P. Abeysinghe", "T. R. Bandara"]
+  venue: "Data Science and Management"
+  year: 2022
+  details: "vol. 5, no. 1, pp. 1–10, Mar."
+  volume: 5
+  number: 1
+  pages: "1--10"
+  doi: "10.1016/j.dsm.2022.02.001"
+  award: "2022 Best Paper Award"
+  impact: "Impact Score 9.48, Q1"
+  badge: "DSM"
+
+- key: bandara2022digitaltwin
+  image: battery-digital-twin.svg
+  type: conference
+  title: "Modeling a digital twin to predict battery deterioration with lower prediction error in smart devices: From the Internet of Things sensor devices to self-driving cars"
+  authors: ["T. R. Bandara", "M. N. Halgamuge"]
+  venue: "48th Annual Conference of the IEEE Industrial Electronics Society (IECON)"
+  details: "Brussels, Belgium, Oct."
+  year: 2022
+  doi: "10.1109/IECON49645.2022.9968677"
+  badge: "IEEE IECON"
+
+- key: bandara2020autoencoder
+  type: journal
+  title: "Deep autoencoder-based image compression using multi-layer perceptrons"
+  authors: ["G. G. H. M. T. R. Bandara", "R. Siyambalapitiya"]
+  venue: "International Journal of Soft Computing and Engineering"
+  year: 2020
+  details: "vol. 9, no. 6, Mar."
+  volume: 9
+  number: 6
+  doi: "10.35940/ijsce.E3357.039620"
+  pdf: "https://www.ijsce.org/wp-content/uploads/papers/v9i6/F3357039620.pdf"
+  badge: "IJSCE"

@@ -1,0 +1,31 @@
+{%- assign p = include.p -%}
+<article class="pub" id="{{ p.key }}">
+  {% if p.image %}{% capture src %}/assets/img/publications/{{ p.image }}{% endcapture %}{% include image.html src=src alt="" class="pub-pic" %}
+  {% else %}<div class="pub-badge">{{ p.badge }}</div>{% endif %}
+  <div class="pub-body">
+    <h3>{{ p.title }}</h3>
+    <div>{% for a in p.authors %}{% if forloop.last and forloop.length > 1 %}and {% endif %}{% if site.data.profile.my_names contains a %}<u>{{ a }}</u>{% else %}{{ a }}{% endif %}{% if forloop.last == false %}{% if forloop.length > 2 %},{% endif %} {% endif %}{% endfor %}</div>
+    <div><em>{{ p.venue }}</em>{% if p.details %}, {{ p.details }} {% else %}, {% endif %}{{ p.year }}</div>
+    {% if p.status or p.award or p.impact %}<div class="tags">{% if p.status %}<span class="tag">{{ p.status }}</span>{% endif %}{% if p.award %}<span class="tag strong">{{ p.award }}</span>{% endif %}{% if p.impact %}<span class="note">{{ p.impact }}</span>{% endif %}</div>{% endif %}
+    <div class="buttons">
+      {% if p.abstract %}<button type="button" data-panel="abs-{{ p.key }}" aria-expanded="false">Abs</button>{% endif %}
+      <button type="button" data-panel="bib-{{ p.key }}" aria-expanded="false">Bib</button>
+      {% if p.doi %}<a href="https://doi.org/{{ p.doi }}">HTML</a>{% endif %}
+      {% if p.pdf %}<a href="{{ p.pdf }}">PDF</a>{% endif %}
+      {% if p.preprint %}<a href="{{ p.preprint }}">Preprint</a>{% endif %}
+      {% if p.code %}<a href="{{ p.code }}">Code &amp; data</a>{% endif %}
+    </div>
+    {% if p.abstract %}<div class="panel" id="abs-{{ p.key }}" hidden>{{ p.abstract | markdownify }}</div>{% endif %}
+    <div class="panel" id="bib-{{ p.key }}" hidden><pre>{% if p.type == "journal" %}@article{% else %}@inproceedings{% endif %}&#123;{{ p.key }},
+  title     = &#123;{{ p.title | escape }}&#125;,
+  author    = &#123;{{ p.authors | join: " and " }}&#125;,
+  {% if p.type == "journal" %}journal   = {% else %}booktitle = {% endif %}&#123;{{ p.venue | replace: "&", "\&" | escape }}&#125;,
+  year      = &#123;{{ p.year }}&#125;{% if p.volume %},
+  volume    = &#123;{{ p.volume }}&#125;{% endif %}{% if p.number %},
+  number    = &#123;{{ p.number }}&#125;{% endif %}{% if p.pages %},
+  pages     = &#123;{{ p.pages }}&#125;{% endif %}{% if p.doi %},
+  doi       = &#123;{{ p.doi }}&#125;{% endif %}{% if p.status and p.status != "Presented" %},
+  note      = &#123;{{ p.status }}&#125;{% endif %}
+}</pre></div>
+  </div>
+</article>

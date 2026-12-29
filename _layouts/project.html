@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<div class="page-head"><h1>{{ page.title }}</h1></div>
+<p class="subtitle">{{ page.summary }}</p>
+{% if page.image %}{% capture src %}/assets/img/projects/{{ page.image }}{% endcapture %}{% include image.html src=src alt=page.title class="project-hero" %}{% endif %}
+{{ content }}
+{% if page.publications.size > 0 %}
+<h2>Related publications</h2>
+<div class="pubs">
+{% for key in page.publications %}{% assign p = site.data.publications | where: "key", key | first %}{% if p %}{% include publication.html p=p %}{% endif %}{% endfor %}
+</div>
+{% endif %}
+<p><a href="{{ '/projects/' | relative_url }}">All projects</a></p>

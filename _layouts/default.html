@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: page.summary | default: site.description | strip_newlines | escape }}">
+  <meta name="author" content="{{ site.title }}">
+  <!-- Pages may be indexed, their images may not -->
+  <meta name="robots" content="index, follow, noimageindex, max-image-preview:none">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  {% if jekyll.environment == 'production' and site.google_analytics %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', '{{ site.google_analytics }}');
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap">
+      {% if page.url == '/' %}
+      <div class="social">
+        <a href="mailto:{{ site.data.profile.email }}" aria-label="Email" title="Email">{% include icons/envelope.svg %}</a>
+        {% for l in site.data.profile.links %}{% capture icon %}icons/{{ l.icon }}.svg{% endcapture %}
+        <a href="{{ l.url | escape }}" aria-label="{{ l.name }}" title="{{ l.name }}">{% include {{ icon }} %}</a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <a class="brand" href="{{ '/' | relative_url }}"><b>{{ site.first_name }}</b> {{ site.last_name }}</a>
+      {% endif %}
+      <button id="menu-toggle" class="icon-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu">{% include icons/bars.svg %}</button>
+      <nav id="menu" aria-label="Main">
+        {% for m in site.menu %}{% assign active = false %}{% if page.url == m.link %}{% assign active = true %}{% elsif m.link != '/' and page.url contains m.link %}{% assign active = true %}{% endif %}
+        <a href="{{ m.link | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ m.name }}</a>
+        {% endfor %}
+        <button id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark">{% include icons/moon.svg %}{% include icons/sun.svg %}</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {{ content }}
+  </main>
+  <footer>
+    <div class="wrap">&copy; {{ site.time | date: '%Y' }} {{ site.title }}. Powered by <a href="https://jekyllrb.com/">Jekyll</a>. Design based on <a href="https://github.com/alshedivat/al-folio">al-folio</a>. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>. Last updated: {{ site.time | date: '%-d %b %Y' }}.</div>
+  </footer>
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

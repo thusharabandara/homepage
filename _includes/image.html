@@ -1,0 +1,2 @@
+{%- comment -%} Pictures are drawn as CSS backgrounds on purpose: Google indexes <img> elements, not CSS images. {%- endcomment -%}
+<div class="pic {{ include.class }}" role="img" aria-label="{{ include.alt | escape }}" style="background-image:url('{{ include.src | relative_url }}')"></div>

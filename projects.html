@@ -1,0 +1,19 @@
+---
+layout: page
+title: projects
+description: Research and software projects by Thushara R. Bandara.
+---
+{% assign ordered = site.projects | sort: "order" %}
+{% assign groups = ordered | group_by: "category" %}
+{% for g in groups %}
+<h2 class="group">{{ g.name }}</h2>
+<div class="cards">
+  {% for p in g.items %}
+  <a class="card" href="{{ p.url | relative_url }}">
+    {% if p.image %}{% capture src %}/assets/img/projects/{{ p.image }}{% endcapture %}{% include image.html src=src alt="" class="card-pic" %}{% endif %}
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.summary }}</p>
+  </a>
+  {% endfor %}
+</div>
+{% endfor %}
