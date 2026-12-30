@@ -16,16 +16,18 @@
       {% if p.code %}<a href="{{ p.code }}">Code &amp; data</a>{% endif %}
     </div>
     {% if p.abstract %}<div class="panel" id="abs-{{ p.key }}" hidden>{{ p.abstract | markdownify }}</div>{% endif %}
-    <div class="panel" id="bib-{{ p.key }}" hidden><pre>{% if p.type == "journal" %}@article{% else %}@inproceedings{% endif %}&#123;{{ p.key }},
-  title     = &#123;{{ p.title | escape }}&#125;,
-  author    = &#123;{{ p.authors | join: " and " }}&#125;,
-  {% if p.type == "journal" %}journal   = {% else %}booktitle = {% endif %}&#123;{{ p.venue | replace: "&", "\&" | escape }}&#125;,
-  year      = &#123;{{ p.year }}&#125;{% if p.volume %},
-  volume    = &#123;{{ p.volume }}&#125;{% endif %}{% if p.number %},
-  number    = &#123;{{ p.number }}&#125;{% endif %}{% if p.pages %},
-  pages     = &#123;{{ p.pages }}&#125;{% endif %}{% if p.doi %},
-  doi       = &#123;{{ p.doi }}&#125;{% endif %}{% if p.status and p.status != "Presented" %},
-  note      = &#123;{{ p.status }}&#125;{% endif %}
+    {% assign bib_path = "/assets/bib/" | append: p.key | append: ".bib" %}{% assign bib_file = site.static_files | where: "path", bib_path | first %}
+    <div class="panel" id="bib-{{ p.key }}" hidden><pre{% if bib_file %} data-bib="{{ bib_path | relative_url }}"{% endif %}>{% if p.type == "journal" %}@article{% else %}@inproceedings{% endif %}&#123;{{ p.key }},
+  title=&#123;{{ p.title | replace: "&", "\\&" | escape }}&#125;,
+  author=&#123;{% for a in p.authors %}{% assign parts = a | split: " " %}{% assign surname = parts | last %}{{ surname }}, {% for part in parts %}{% unless forloop.last %}{{ part }}{% if forloop.rindex > 2 %}{{ " " }}{% endif %}{% endunless %}{% endfor %}{% unless forloop.last %} and {% endunless %}{% endfor %}&#125;,
+  {% if p.type == "journal" %}journal{% else %}booktitle{% endif %}=&#123;{{ p.venue | replace: "&", "\\&" | escape }}&#125;,{% if p.volume %}
+  volume=&#123;{{ p.volume }}&#125;,{% endif %}{% if p.number %}
+  number=&#123;{{ p.number }}&#125;,{% endif %}{% if p.pages %}
+  pages=&#123;{{ p.pages }}&#125;,{% endif %}
+  year=&#123;{{ p.bib_year | default: p.year }}&#125;{% if p.publisher %},
+  publisher=&#123;{{ p.publisher | replace: "&", "\\&" | escape }}&#125;{% endif %}{% if p.doi %},
+  doi=&#123;{{ p.doi }}&#125;{% endif %}{% if p.status and p.status != "Presented" %},
+  note=&#123;{{ p.status }}&#125;{% endif %}
 }</pre></div>
   </div>
 </article>

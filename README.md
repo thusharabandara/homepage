@@ -35,6 +35,17 @@ by itself after every push to `main`. The HTML never needs editing for a content
 The page groups by year, and creates the BibTeX entry and buttons. Within a year, papers appear in file order.
 A small edit can also be made on github.com with the pencil button.
 
+## Use a BibTeX entry from Google Scholar or a publisher
+
+The BIB button shows an entry built from `_data/publications.yml`. To show a copied one instead, copy the entry,
+then save it under the paper's `key`:
+
+```sh
+pbpaste > assets/bib/bandara2026tits.bib
+```
+
+It appears exactly as copied. Delete the file to go back to the automatic entry.
+
 ## Add a project
 
 Copy a file in `_projects/`, rename it and edit it. The file name becomes the address. `category` sets the

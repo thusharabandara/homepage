@@ -16,8 +16,20 @@
   document.querySelectorAll('[data-panel]').forEach(function (b) {
     b.addEventListener('click', function () {
       var p = document.getElementById(b.dataset.panel);
-      p.hidden = !p.hidden;
-      b.setAttribute('aria-expanded', !p.hidden);
+      function toggle() {
+        p.hidden = !p.hidden;
+        b.setAttribute('aria-expanded', !p.hidden);
+      }
+      // A pasted entry in assets/bib/ replaces the automatic one
+      var pre = p.querySelector('pre[data-bib]');
+      if (!pre) return toggle();
+      var src = pre.dataset.bib;
+      pre.removeAttribute('data-bib');
+      fetch(src)
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) { if (t.trim()) pre.textContent = t.trim(); })
+        .catch(function () {})
+        .then(toggle);
     });
   });
 
