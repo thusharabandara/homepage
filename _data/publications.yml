@@ -109,7 +109,7 @@
   badge: "DSM"
 
 - key: hettiarachchi2023landcover
-  image: land-cover.svg
+  image: land-cover.png
   type: conference
   title: "Deep learning-based land cover classification for satellite images of Sri Lanka using ConvNets"
   authors: ["S. Hettiarachchi", "T. R. Bandara"]
