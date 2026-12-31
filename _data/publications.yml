@@ -93,7 +93,7 @@
   badge: "ICISN"
 
 - key: buddhika2023spatial
-  image: coordinate-transformation.svg
+  image: coordinate-transformation.png
   type: journal
   title: "Revolutionizing spatial data analysis: Unveiling a cutting-edge approach for batch coordinate transformation"
   authors: ["W. Buddhika", "K. Premawansha", "T. R. Bandara", "L. Samaranayake", "V. Dayananda", "C. Mudannayaka", "S. Priyadarshani"]
