@@ -79,7 +79,7 @@
   badge: "ICCAIS"
 
 - key: bandara2025icisn
-  image: occlusion-tracking.svg
+  image: audio-visual-fusion.png
   type: conference
   title: "Audio-visual fusion for intelligent situational awareness in driverless cars"
   authors: ["T. R. Bandara", "A. K. Gostar", "E. Asadi", "R. Hoseinnezhad"]
