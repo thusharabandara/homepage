@@ -52,7 +52,7 @@
   badge: "IEEE TVT"
 
 - key: bandara2026tits
-  image: occlusion-tracking.svg
+  image: occlusion-tracking.png
   type: journal
   title: "Occlusion handling for intelligent vehicles using audio-visual multi-object tracking"
   authors: ["T. R. Bandara", "A. K. Gostar", "P. Abeysinghe", "E. Asadi", "R. Hoseinnezhad"]
